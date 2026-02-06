@@ -1,0 +1,1 @@
+{"version":3,"file":"headTip.js","sources":["/Users/user/Workspace/uni_student/components/headTip.vue?type=component"],"sourcesContent":["import Component from '/Users/user/Workspace/uni_student/components/headTip.vue'\nwx.createComponent(Component)"],"names":[],"mappings":";;;;;;;;;;;AACA,GAAG,gBAAgB,SAAS;"}
