@@ -1,39 +1,34 @@
 <template>
 	<view class="reservation-container">
+    <image class="page-bg" src="/static/hs-campus.jpg" mode="aspectFill" />
+    <view class="page-bg-mask"></view>
+  <view class="page-content">
+
+    <view v-if="loading && !areaRows" class="reservation-skeleton">
+      <view class="sk-nav shimmer"></view>
+      <view class="sk-card shimmer"></view>
+      <view class="sk-card tall shimmer"></view>
+    </view>
+
+    <template v-else>
 		<!-- 自定义导航栏 -->
 		<view class="custom-navbar">
-			<view class="nav-left">
-				<!-- 左侧留空 -->
-			</view>
 			<view class="nav-title">预约座位</view>
 			<view class="nav-right">
-				<!-- 信用分显示 -->
-				<view class="score-display">
-					<text class="score-icon">⭐</text>
-					<text class="score-text">{{ score }}</text>
-				</view>
+        <view class="quota-display" v-if="remainingFutureQuota !== null">
+          <text class="quota-icon">📌</text>
+          <text class="quota-text">可约{{ remainingFutureQuota }}条</text>
+        </view>
 			</view>
 		</view>
 
 		<!-- 区域选择部分 -->
 		<view class="area-section">
 			<ToggleArea v-if="areaRows" ref="toggleArea" :area-rows="areaRows" @change-area="getSeatRows" />
-			<HeadTip />
+			
 		</view>
 
-		<!-- 座位区域 -->
-		<view class="seat-section" v-if="seatRows">
-			<Area ref="room" :seat-rows="seatRows" @seat-click="seatClick">
-				<template #seatMenu>
-					<view class="seat-menu">
-						<view class="menu-item" @tap="clickPop">
-							<text class="menu-icon">📅</text>
-							<text class="menu-text">预约</text>
-						</view>
-					</view>
-				</template>
-			</Area>
-		</view>
+		<!-- 已移除内嵌座位区域，使用整页座位选择 -->
 
 		<!-- 当前选择信息 -->
 		<view class="selection-card">
@@ -50,6 +45,16 @@
 					<text class="header-text">选择预约时间</text>
 					<text class="header-tip">时间间隔为30分钟</text>
 				</view>
+        <view style="margin-bottom:24rpx;">
+          <view
+            class="reservation-btn"
+            :class="{ disabled: !canChooseSeat }"
+            @tap="openSeatMap"
+          >
+            <text class="btn-icon">🪑</text>
+            <text class="btn-text">选择座位</text>
+          </view>
+        </view>
 
 				<!-- 日期选择 -->
 				<view class="date-section">
@@ -70,7 +75,15 @@
 							:key="index"
 							class="time-item"
 							:class="{
-								selected: selectedTimeIndex === index,
+								// 选中的时间段高亮：从起点到终点
+								selected:
+									(selectedStartIndex !== -1 &&
+										selectedEndIndex !== -1 &&
+										index >= selectedStartIndex &&
+										index <= selectedEndIndex) ||
+									index === selectedStartIndex ||
+									index === selectedEndIndex,
+								// 禁用不可用时间
 								disabled: !isTimeAvailable(time.value)
 							}"
 							@tap="selectTime(index)"
@@ -96,366 +109,505 @@
 				<text class="btn-text">立即预约</text>
 			</view>
 		</view>
+    </template>
+    </view>
 	</view>
 </template>
 
-<script setup>
-import { ref, computed, onMounted } from 'vue';
-import { onShow, onLoad } from '@dcloudio/uni-app';
-import { get, post } from '@/utils/request';
-import Area from '@/components/area.vue';
-import HeadTip from '@/components/headTip.vue';
-import ToggleArea from '@/components/toggleArea.vue';
+<script>
+import { post, get } from '@/utils/request'
+import Area from '@/components/area.vue'
+import HeadTip from '@/components/headTip.vue'
+import ToggleArea from '@/components/toggleArea.vue'
+export default {
+  components: { Area, HeadTip, ToggleArea },
+  data() {
+    return {
+      areaRows: null,
+      seatRows: null,
+      seatCurIndex: 0,
+      seatCurSid: null,
+      seatName: '请选择座位',
+      remainingFutureQuota: null,
+      selectedDateIndex: 0,
+      selectedTimeIndex: -1, // 保留，不再作为选中态使用，仅向后兼容
+      selectedStartTime: null,
+      selectedEndTime: null,
+      selectedArea: null,
+      // 新增：支持选择时间段（起止下标）
+      selectedStartIndex: -1,
+      selectedEndIndex: -1,
+      loading: true,
+      navLock: false
+    }
+  },
+  computed: {
+    dateOptions() {
+      const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+      const options = []
+      for (let i = 0; i < 7; i++) {
+        const date = new Date()
+        date.setDate(date.getDate() + i)
+        options.push({
+          date,
+          week: days[date.getDay()],
+          day: date.getDate(),
+          month: date.getMonth() + 1,
+          fullDate: date.toISOString().split('T')[0]
+        })
+      }
+      return options
+    },
+    timeSlots() {
+      const slots = []
+      const startHour = 8
+      const endHour = 22
+      for (let hour = startHour; hour < endHour; hour++) {
+        for (let minute of [0, 30]) {
+          const timeValue = hour * 60 + minute
+          const hourStr = hour.toString().padStart(2, '0')
+          const minuteStr = minute === 0 ? '00' : '30'
+          slots.push({
+            label: `${hourStr}:${minuteStr}`,
+            value: timeValue
+          })
+        }
+      }
+      return slots
+    },
+    canReserve() {
+      return (
+        this.seatName !== '请选择座位' &&
+        this.selectedStartTime !== null &&
+        this.selectedEndTime !== null &&
+        this.selectedEndTime > this.selectedStartTime
+      )
+    },
+    // 是否可以进入选座页：需要先选好时间段
+    canChooseSeat() {
+      return (
+        this.selectedStartTime !== null &&
+        this.selectedEndTime !== null &&
+        this.selectedEndTime > this.selectedStartTime
+      )
+    }
+  },
+  methods: {
+    loadCache() {
+      try {
+        const cachedAreas = uni.getStorageSync('areaRowsCache')
+        if (Array.isArray(cachedAreas) && cachedAreas.length) {
+          this.areaRows = cachedAreas
+        }
+        const cachedQuota = uni.getStorageSync('remainingFutureQuota')
+        if (cachedQuota !== '' && cachedQuota !== null && cachedQuota !== undefined) {
+          this.remainingFutureQuota = Number(cachedQuota)
+        }
+      } catch (e) {}
+    },
+    isTimeAvailable(timeValue) {
+      const now = new Date()
+      const currentMinutes = now.getHours() * 60 + now.getMinutes()
+      if (this.selectedDateIndex === 0) {
+        return timeValue > currentMinutes + 30
+      }
+      return true
+    },
+    selectDate(index) {
+      this.selectedDateIndex = index
+      this.selectedTimeIndex = -1
+      this.selectedStartTime = null
+      this.selectedEndTime = null
+      this.selectedStartIndex = -1
+      this.selectedEndIndex = -1
+      // 切换日期后，清空已选座位，避免时间/日期与座位不匹配
+      this.seatName = '请选择座位'
+      this.seatCurIndex = 0
+      this.seatCurSid = null
+    },
+    selectTime(index) {
+      const slot = this.timeSlots[index]
+      if (!slot || !this.isTimeAvailable(slot.value)) return
 
-// 响应式数据
-const areaRows = ref(null);
-const seatRows = ref(null);
-const seatCurIndex = ref(0);
-const seatName = ref('请选择座位');
-const score = ref(100);
-const selectedDateIndex = ref(0);
-const selectedTimeIndex = ref(-1);
-const selectedStartTime = ref(null);
-const selectedEndTime = ref(null);
-const room = ref(null);
-const toggleArea = ref(null);
+      // 第一次点击（或重新选择）：设置起点，清空终点
+      if (this.selectedStartIndex === -1 || index <= this.selectedStartIndex || this.selectedEndIndex !== -1) {
+        this.selectedStartIndex = index
+        this.selectedEndIndex = -1
+        this.selectedStartTime = slot.value
+        this.selectedEndTime = null
+        this.selectedTimeIndex = index
+        // 更改时间段后，需要重新选择座位
+        this.seatName = '请选择座位'
+        this.seatCurIndex = 0
+        this.seatCurSid = null
+        return
+      }
 
-// 生成未来7天日期选项
-const dateOptions = computed(() => {
-	const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-	const options = [];
-
-	for (let i = 0; i < 7; i++) {
-		const date = new Date();
-		date.setDate(date.getDate() + i);
-
-		options.push({
-			date: date,
-			week: days[date.getDay()],
-			day: date.getDate(),
-			month: date.getMonth() + 1,
-			fullDate: date.toISOString().split('T')[0]
-		});
-	}
-
-	return options;
-});
-
-// 生成时间槽（8:00-22:00，每半小时）
-const timeSlots = computed(() => {
-	const slots = [];
-	const startHour = 8;
-	const endHour = 22;
-
-	for (let hour = startHour; hour < endHour; hour++) {
-		for (let minute of [0, 30]) {
-			const timeValue = hour * 60 + minute;
-			const hourStr = hour.toString().padStart(2, '0');
-			const minuteStr = minute === 0 ? '00' : '30';
-
-			slots.push({
-				label: `${hourStr}:${minuteStr}`,
-				value: timeValue
-			});
-		}
-	}
-
-	return slots;
-});
-
-// 是否可以预约
-const canReserve = computed(() => {
-	return seatName.value !== '请选择座位' && selectedStartTime.value !== null && selectedEndTime.value !== null && selectedEndTime.value > selectedStartTime.value;
-});
-
-// 时间是否可用（根据当前时间判断）
-const isTimeAvailable = (timeValue) => {
-	const now = new Date();
-	const currentMinutes = now.getHours() * 60 + now.getMinutes();
-
-	// 如果是今天，时间必须在当前时间之后
-	if (selectedDateIndex.value === 0) {
-		return timeValue > currentMinutes + 30; // 至少提前30分钟预约
-	}
-
-	// 其他日期都可以
-	return true;
-};
-
-// 选择日期
-const selectDate = (index) => {
-	selectedDateIndex.value = index;
-	selectedTimeIndex.value = -1;
-	selectedStartTime.value = null;
-	selectedEndTime.value = null;
-};
-
-// 选择时间
-const selectTime = (index) => {
-	if (!isTimeAvailable(timeSlots.value[index].value)) return;
-
-	selectedTimeIndex.value = index;
-	const selectedTime = timeSlots.value[index].value;
-
-	// 设置开始和结束时间（默认预约1小时）
-	selectedStartTime.value = selectedTime;
-	selectedEndTime.value = selectedTime + 60; // 1小时 = 60分钟
-
-	// 如果结束时间超过22:00，调整到22:00
-	if (selectedEndTime.value > 22 * 60) {
-		selectedEndTime.value = 22 * 60;
-	}
-};
-
-// 格式化时间显示
-const formatTime = (minutes) => {
-	const hour = Math.floor(minutes / 60);
-	const minute = minutes % 60;
-	return `${hour.toString().padStart(2, '0')}:${minute === 0 ? '00' : '30'}`;
-};
-
-// 页面加载
-onLoad(() => {
-	// 加载区域
-	get('/public/getArea').then((res) => {
-		areaRows.value = res.rows || [];
-
-		// 延迟获取座位数据
-		setTimeout(() => {
-			getSeatRows();
-		}, 100);
-	});
-
-	// 获取信用分
-	getUserScore();
-
-	// 检查未完成预约
-	togglePage();
-});
-
-// 页面显示
-onShow(() => {
-	// 每次显示都检查预约状态
-	togglePage();
-});
-
-// 获取信用分
-const getUserScore = async () => {
-	try {
-		const userInfo = getUser();
-		if (userInfo?.uid) {
-			const res = await post('/user/getScore', { uid: userInfo.uid });
-			if (res.score !== undefined) {
-				score.value = res.score;
-			}
-		}
-	} catch (error) {
-		console.error('获取信用分失败:', error);
-	}
-};
-
-// 获取用户信息
-const getUser = () => {
-	try {
-		const userInfo = uni.getStorageSync('userInfo');
-		return userInfo || {};
-	} catch (e) {
-		return {};
-	}
-};
-
-// 提交预约
-const submit = async () => {
-	if (!canReserve.value) {
-		uni.showToast({
-			title: seatName.value === '请选择座位' ? '请选择座位' : '请选择预约时间',
-			icon: 'none'
-		});
-		return;
-	}
-
-	// 检查当前时间是否超过22点
-	const now = new Date();
-	if (now.getHours() >= 22) {
-		uni.showToast({
-			title: '22点之后无法预约',
-			icon: 'none'
-		});
-		return;
-	}
-
-	// 检查时间有效性
-	if (selectedStartTime.value === selectedEndTime.value) {
-		uni.showToast({
-			title: '请选择有效的时间段',
-			icon: 'none'
-		});
-		return;
-	}
-
-	const userInfo = getUser();
-	if (!userInfo?.uid) {
-		uni.showToast({
-			title: '请先登录',
-			icon: 'none'
-		});
-		return;
-	}
-
-	if (!seatRows.value || !seatRows.value[seatCurIndex.value]) {
-		uni.showToast({
-			title: '座位信息无效',
-			icon: 'none'
-		});
-		return;
-	}
-
-	// 构建预约数据
-	const selectedDate = dateOptions.value[selectedDateIndex.value];
-	const startDate = new Date(selectedDate.date);
-	startDate.setHours(Math.floor(selectedStartTime.value / 60));
-	startDate.setMinutes(selectedStartTime.value % 60);
-
-	const endDate = new Date(selectedDate.date);
-	endDate.setHours(Math.floor(selectedEndTime.value / 60));
-	endDate.setMinutes(selectedEndTime.value % 60);
-
-	const reservationData = {
-		startTime: startDate.getTime(),
-		endTime: endDate.getTime(),
-		uid: userInfo.uid,
-		sid: seatRows.value[seatCurIndex.value].sid
-	};
-
-	// 显示加载中
-	uni.showLoading({ title: '预约中...', mask: true });
-
-	try {
-		const res = await post('/user/addReservation', reservationData);
-
-		uni.hideLoading();
-
-		if (res.code === 200) {
-			uni.showToast({
-				title: '预约成功',
-				icon: 'success',
-				duration: 1500
-			});
-
-			// 延迟跳转
-			setTimeout(() => {
-				togglePage();
-			}, 1500);
-		} else {
-			uni.showToast({
-				title: res.message || '预约失败，当前已有预约',
-				icon: 'error'
-			});
-		}
-	} catch (error) {
-		uni.hideLoading();
-		uni.showToast({
-			title: '预约失败，请重试',
-			icon: 'error'
-		});
-	}
-};
-
-// 判断是否跳转到签到/使用页
-const togglePage = async () => {
-	try {
-		const userInfo = getUser();
-		if (!userInfo?.uid) return;
-
-		const res = await post('/user/getReservationByUid', { uid: userInfo.uid });
-
-		if (res.rows && res.rows.length > 0) {
-			res.rows.forEach((item) => {
-				uni.setStorageSync('reservation', JSON.stringify(item));
-
-				if (item.state === 0 || item.state === 3) {
-					// 跳转到签到页面
-					uni.redirectTo({
-						url: '/pages/seat/signed'
-					});
-				}
-
-				if (item.state === 1) {
-					// 跳转到使用中页面
-					uni.redirectTo({
-						url: '/pages/seat/using'
-					});
-				}
-			});
-		}
-	} catch (error) {
-		console.error('检查预约状态失败:', error);
-	}
-};
-
-// 点击座位弹出显示
-const clickPop = () => {
-	if (!toggleArea.value || !seatRows.value[seatCurIndex.value]) return;
-
-	const area = toggleArea.value.getArea?.();
-	const seat = seatRows.value[seatCurIndex.value];
-
-	if (area && seat) {
-		seatName.value = area.subName + seat.row + seat.column;
-	}
-};
-
-// 获取当前区域座位
-const getSeatRows = async () => {
-	if (!toggleArea.value) return;
-
-	const area = toggleArea.value.getArea?.();
-	if (!area?.aid) return;
-
-	try {
-		const res = await post('/public/getAreaSeats', { area: area.aid });
-		seatRows.value = res.rows || [];
-	} catch (error) {
-		console.error('获取座位失败:', error);
-		seatRows.value = [];
-	}
-};
-
-// 点击座位
-const seatClick = (index) => {
-	if (!seatRows.value || !seatRows.value[index]) return;
-
-	const seat = seatRows.value[index];
-
-	// 不可用座位（桌子、占用、有约）
-	if (seat.type === 1 || seat.state === 1 || seat.state === 2) {
-		seat.show = false;
-		return;
-	}
-
-	seatCurIndex.value = index;
-	// 自动更新座位名称
-	const area = toggleArea.value?.getArea?.();
-	if (area) {
-		seatName.value = area.subName + seat.row + seat.column;
-	}
-};
+      // 第二次点击（且在起点之后）：设置终点
+      this.selectedEndIndex = index
+      this.selectedEndTime = slot.value
+      this.selectedTimeIndex = index
+    },
+    formatTime(minutes) {
+      const hour = Math.floor(minutes / 60)
+      const minute = minutes % 60
+      return `${hour.toString().padStart(2, '0')}:${minute === 0 ? '00' : '30'}`
+    },
+    loadRemainingQuota() {
+      const userInfo = this.getUser()
+      if (!userInfo || !userInfo.uid) {
+        this.remainingFutureQuota = null
+        return
+      }
+      post('/user/getFutureReservationQuota', { uid: userInfo.uid })
+        .then((res) => {
+          if (res && res.remainingFutureQuota !== undefined && res.remainingFutureQuota !== null) {
+            this.remainingFutureQuota = Number(res.remainingFutureQuota)
+          }
+        })
+        .catch(() => {})
+    },
+    getUser() {
+      try {
+        const userInfo = uni.getStorageSync('userInfo')
+        return userInfo || {}
+      } catch (e) {
+        return {}
+      }
+    },
+    submit() {
+      if (!this.canReserve) {
+        uni.showToast({
+          title: this.seatName === '请选择座位' ? '请选择座位' : '请选择预约时间',
+          icon: 'none'
+        })
+        return
+      }
+      const now = new Date()
+      if (now.getHours() >= 22) {
+        uni.showToast({
+          title: '22点之后无法预约',
+          icon: 'none'
+        })
+        return
+      }
+      if (this.selectedStartTime === this.selectedEndTime) {
+        uni.showToast({
+          title: '请选择有效的时间段',
+          icon: 'none'
+        })
+        return
+      }
+      const userInfo = this.getUser()
+      if (!userInfo || !userInfo.uid) {
+        uni.showToast({
+          title: '请先登录',
+          icon: 'none'
+        })
+        return
+      }
+      const sid = this.seatCurSid || (this.seatRows && this.seatRows[this.seatCurIndex] && this.seatRows[this.seatCurIndex].sid)
+      if (!sid) {
+        uni.showToast({
+          title: '座位信息无效',
+          icon: 'none'
+        })
+        return
+      }
+      const selectedDate = this.dateOptions[this.selectedDateIndex]
+      const startDate = new Date(selectedDate.date)
+      startDate.setHours(Math.floor(this.selectedStartTime / 60))
+      startDate.setMinutes(this.selectedStartTime % 60)
+      const endDate = new Date(selectedDate.date)
+      endDate.setHours(Math.floor(this.selectedEndTime / 60))
+      endDate.setMinutes(this.selectedEndTime % 60)
+      const reservationData = {
+        startTime: startDate.getTime(),
+        endTime: endDate.getTime(),
+        uid: userInfo.uid,
+        sid
+      }
+      uni.showLoading({ title: '预约中...', mask: true })
+      post('/user/addReservation', reservationData)
+        .then((res) => {
+          uni.hideLoading()
+          if (res.code === 200) {
+            try {
+              if (res.remainingFutureQuota !== undefined && res.remainingFutureQuota !== null) {
+                uni.setStorageSync('remainingFutureQuota', Number(res.remainingFutureQuota))
+                this.remainingFutureQuota = Number(res.remainingFutureQuota)
+              }
+            } catch (e) {}
+            uni.showToast({
+              title: '预约成功',
+              icon: 'success',
+              duration: 1500
+            })
+            setTimeout(() => {
+              // 标记本次是“刚刚完成预约”，用于只在这一次跳转到预约成功页
+              try {
+                uni.setStorageSync('justReserved', true)
+              } catch (e) {}
+              this.togglePage()
+            }, 1500)
+          } else {
+            const limitText = '预约失败，已超过上限（最多3条未来预约）'
+            const msg = res.msg || res.message || ''
+            uni.showToast({
+              title: msg.includes('上限') ? limitText : (msg || '预约失败，请重试'),
+              icon: 'none'
+            })
+          }
+        })
+        .catch(() => {
+          uni.hideLoading()
+          uni.showToast({
+            title: '预约失败，请重试',
+            icon: 'error'
+          })
+        })
+    },
+    togglePage() {
+      const userInfo = this.getUser()
+      if (!userInfo || !userInfo.uid) return
+      // 只有在“刚刚完成预约”时才跳转到预约成功页，避免每次进入座位页都被重定向
+      let justReserved = false
+      try {
+        justReserved = !!uni.getStorageSync('justReserved')
+      } catch (e) {
+        justReserved = false
+      }
+      if (!justReserved) {
+        return
+      }
+      post('/user/getReservationByUid', { uid: userInfo.uid })
+        .then((res) => {
+          if (res.rows && res.rows.length > 0) {
+            res.rows.forEach((item) => {
+              uni.setStorageSync('reservation', JSON.stringify(item))
+              if (item.state === 0 || item.state === 3) {
+                uni.redirectTo({
+                  url: '/pages/seat/signed'
+                })
+              }
+              if (item.state === 1) {
+                uni.redirectTo({
+                  url: '/pages/seat/using'
+                })
+              }
+            })
+            // 用完标记就清理，避免下次再进入还跳成功页
+            try {
+              uni.removeStorageSync('justReserved')
+            } catch (e) {}
+          }
+        })
+        .catch(() => {})
+    },
+    clickPop() {
+      const areaComp = this.$refs.toggleArea
+      const seat = this.seatRows && this.seatRows[this.seatCurIndex]
+      if (!areaComp || !seat) return
+      const area = areaComp.getArea && areaComp.getArea()
+      if (area && seat) {
+        this.seatName = area.subName + seat.row + seat.column
+      }
+    },
+    getSeatRows() {
+      const areaComp = this.$refs.toggleArea
+      if (!areaComp) return
+      const area = areaComp.getArea && areaComp.getArea()
+      if (!area || !area.aid) return
+      // 保存当前选中区域，用于给 Area 组件提供 rows/columns
+      this.selectedArea = area
+      post('/public/getAreaSeats', { area: area.aid })
+        .then((res) => {
+          this.seatRows = res.rows || []
+        })
+        .catch(() => {
+          this.seatRows = []
+        })
+    },
+    openSeatMap() {
+      if (this.navLock) return
+      if (!this.canChooseSeat) {
+        uni.showToast({ title: '请先选择预约时间段', icon: 'none' })
+        return
+      }
+      const areaComp = this.$refs.toggleArea
+      if (!areaComp) return
+      const area = areaComp.getArea && areaComp.getArea()
+      if (!area || !area.aid) {
+        uni.showToast({ title: '请先选择区域', icon: 'none' })
+        return
+      }
+      // 计算当前选择的时间段（毫秒时间戳），传给选座页让后端按时间段判断可用座位
+      const selectedDate = this.dateOptions[this.selectedDateIndex]
+      const startDate = new Date(selectedDate.date)
+      startDate.setHours(Math.floor(this.selectedStartTime / 60))
+      startDate.setMinutes(this.selectedStartTime % 60)
+      const endDate = new Date(selectedDate.date)
+      endDate.setHours(Math.floor(this.selectedEndTime / 60))
+      endDate.setMinutes(this.selectedEndTime % 60)
+      const start = startDate.getTime()
+      const end = endDate.getTime()
+      const events = {
+        selectSeat: ({ seat, index, seatName }) => {
+          console.log('[Reservation] receive selectSeat:', seatName, 'index:', index, seat)
+          this.seatCurIndex = index
+          this.seatCurSid = seat && seat.sid ? seat.sid : null
+          this.seatName = seatName
+        }
+      }
+      this.navLock = true
+      uni.navigateTo({
+        url: `/pages/seatMap/index?aid=${area.aid}&rows=${area.rows}&columns=${area.columns}&subName=${encodeURIComponent(
+          area.subName || ''
+        )}&start=${start}&end=${end}`,
+        events,
+        complete: () => {
+          setTimeout(() => {
+            this.navLock = false
+          }, 400)
+        }
+      })
+    },
+    seatClick(index) {
+      if (!this.seatRows || !this.seatRows[index]) return
+      const seat = this.seatRows[index]
+      if (seat.type === 1 || seat.state === 1 || seat.state === 2) {
+        seat.show = false
+        return
+      }
+      this.seatCurIndex = index
+      this.seatCurSid = seat.sid
+      const areaComp = this.$refs.toggleArea
+      const area = areaComp && areaComp.getArea && areaComp.getArea()
+      if (area) {
+        this.seatName = area.subName + seat.row + seat.column
+      }
+    }
+  },
+  onLoad() {
+    this.loadCache()
+    const user = uni.getStorageSync('userInfo')
+    if (!user || !user.uid) {
+      uni.showToast({ title: '请先登录', icon: 'none' })
+      setTimeout(() => {
+        uni.navigateTo({ url: '/pages/login/index' })
+      }, 400)
+      return
+    }
+    get('/public/getArea').then((res) => {
+      this.areaRows = res.rows || []
+      uni.setStorageSync('areaRowsCache', this.areaRows)
+      setTimeout(() => {
+        this.getSeatRows()
+      }, 100)
+    }).finally(() => {
+      this.loading = false
+    })
+    this.loadRemainingQuota()
+    this.togglePage()
+  },
+  onShow() {
+    this.loadCache()
+    this.loadRemainingQuota()
+    this.togglePage()
+    // 从选座页带回选中的座位（本地存储），优先覆盖展示
+    try {
+      const selected = uni.getStorageSync('selectedSeatFromMap')
+      if (selected && selected.seatName) {
+        console.log('[Reservation] apply selectedSeatFromMap:', selected)
+        this.seatName = selected.seatName
+        if (typeof selected.index === 'number') {
+          this.seatCurIndex = selected.index
+        }
+        if (selected.seat && selected.seat.sid) {
+          this.seatCurSid = selected.seat.sid
+        }
+        // 用完即删，避免下次误用
+        uni.removeStorageSync('selectedSeatFromMap')
+      }
+    } catch (e) {}
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .reservation-container {
 	min-height: 100vh;
-	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  position: relative;
 	padding-bottom: 120rpx;
+}
+
+.page-content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+	pointer-events: none;
+}
+
+.page-bg-mask {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62));
+  z-index: 1;
+	pointer-events: none;
+}
+
+.reservation-skeleton {
+  padding: 20rpx 24rpx;
+}
+
+.sk-nav,
+.sk-card {
+  background: #eef1f5;
+  border-radius: 18rpx;
+  margin-bottom: 18rpx;
+}
+
+.sk-nav {
+  height: 88rpx;
+}
+
+.sk-card {
+  height: 130rpx;
+}
+
+.sk-card.tall {
+  height: 620rpx;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #eef1f5 25%, #f6f8fb 37%, #eef1f5 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
 }
 
 // 自定义导航栏
 .custom-navbar {
 	height: 88rpx;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+  background: linear-gradient(135deg, #2b7de9 0%, #4ca0f1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 	padding: 0 32rpx;
 	color: #fff;
 	position: sticky;
@@ -466,24 +618,36 @@ const seatClick = (index) => {
 .nav-title {
 	font-size: 34rpx;
 	font-weight: 600;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
-.score-display {
-	display: flex;
-	align-items: center;
-	background: rgba(255, 255, 255, 0.2);
-	padding: 8rpx 16rpx;
-	border-radius: 20rpx;
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  position: absolute;
+  right: 20rpx;
+}
 
-	.score-icon {
-		font-size: 28rpx;
-		margin-right: 8rpx;
-	}
+.quota-display {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
 
-	.score-text {
-		font-size: 28rpx;
-		font-weight: 600;
-	}
+  .quota-icon {
+    font-size: 24rpx;
+    margin-right: 6rpx;
+  }
+
+  .quota-text {
+    font-size: 24rpx;
+    font-weight: 600;
+  }
 }
 
 // 区域选择部分
@@ -492,7 +656,7 @@ const seatClick = (index) => {
 	margin: 24rpx;
 	padding: 24rpx;
 	border-radius: 20rpx;
-	box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4rpx 20rpx rgba(24, 71, 118, 0.08);
 }
 
 // 座位区域
@@ -534,7 +698,7 @@ const seatClick = (index) => {
 	margin: 24rpx;
 	padding: 32rpx;
 	border-radius: 20rpx;
-	box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4rpx 20rpx rgba(24, 71, 118, 0.08);
 }
 
 .info-row {
@@ -555,7 +719,7 @@ const seatClick = (index) => {
 .info-value {
 	font-size: 28rpx;
 	font-weight: 600;
-	color: #667eea;
+  color: #2b7de9;
 
 	&.placeholder {
 		color: #8e8e93;
@@ -605,7 +769,7 @@ const seatClick = (index) => {
 	transition: all 0.3s ease;
 
 	&.selected {
-		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3f8ee8 0%, #58b5ee 100%);
 
 		.date-week,
 		.date-day,
@@ -654,7 +818,7 @@ const seatClick = (index) => {
 	transition: all 0.3s ease;
 
 	&.selected {
-		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3f8ee8 0%, #58b5ee 100%);
 
 		.time-text {
 			color: #fff;
@@ -687,9 +851,9 @@ const seatClick = (index) => {
 	display: flex;
 	align-items: center;
 	padding: 20rpx;
-	background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(43, 125, 233, 0.1) 0%, rgba(82, 180, 255, 0.1) 100%);
 	border-radius: 16rpx;
-	border-left: 6rpx solid #667eea;
+  border-left: 6rpx solid #2b7de9;
 
 	.selected-label {
 		font-size: 26rpx;
@@ -699,7 +863,7 @@ const seatClick = (index) => {
 
 	.selected-value {
 		font-size: 26rpx;
-		color: #667eea;
+    color: #2b7de9;
 		font-weight: 600;
 	}
 }
@@ -710,7 +874,8 @@ const seatClick = (index) => {
 	bottom: 0;
 	left: 0;
 	right: 0;
-	background: #fff;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4rpx);
 	padding: 20rpx 32rpx;
 	box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
 	z-index: 10;
@@ -721,9 +886,9 @@ const seatClick = (index) => {
 	align-items: center;
 	justify-content: center;
 	height: 88rpx;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3f8ee8 0%, #33b6b4 100%);
 	border-radius: 44rpx;
-	box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4rpx 14rpx rgba(49, 140, 201, 0.24);
 	transition: all 0.3s ease;
 
 	&.disabled {

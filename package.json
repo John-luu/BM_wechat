@@ -1,5 +1,9 @@
 {
   "dependencies": {
     "@dcloudio/uni-ui": "^1.5.11"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-app": "^2.0.2-4080720251210002",
+    "typescript": "^5.9.3"
   }
 }

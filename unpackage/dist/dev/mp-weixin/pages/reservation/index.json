@@ -1,8 +1,8 @@
 {
   "navigationBarTitleText": "座位预约",
   "usingComponents": {
-    "area": "../../components/area",
-    "head-tip": "../../components/headTip",
-    "toggle-area": "../../components/toggleArea"
+    "area": "/components/area",
+    "head-tip": "/components/headTip",
+    "toggle-area": "/components/toggleArea"
   }
 }

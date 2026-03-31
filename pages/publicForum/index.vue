@@ -1,5 +1,9 @@
 <template>
 	<view class="publish-container">
+		<image class="page-bg" src="/static/hs-campus.jpg" mode="aspectFill" />
+		<view class="page-bg-mask"></view>
+		<view class="page-content">
+
 		<!-- 发布表单 -->
 		<view class="form-card">
 			<!-- 标题输入 -->
@@ -58,102 +62,123 @@
 				<text class="tip-text">发布后无法删除，请谨慎填写</text>
 			</view>
 		</view>
+		</view>
 	</view>
 </template>
 
-<script setup>
-import { ref, computed } from 'vue';
-import { onLoad } from '@dcloudio/uni-app';
-import { get, post } from '@/utils/request';
-
-// 响应式数据
-const titleStr = ref('');
-const contentStr = ref('');
-
-// 计算属性：是否可以发布
-const canPublish = computed(() => {
-	return titleStr.value.trim().length > 0 && contentStr.value.trim().length > 0;
-});
-
-// 返回上一页
-const goBack = () => {
-	uni.navigateBack();
-};
-
-// 获取用户信息（根据你的实际逻辑调整）
-const getUserInfo = () => {
-	// 这里根据你的实际用户系统调整
-	// 示例：从本地存储获取用户信息
-	try {
-		const userInfo = uni.getStorageSync('userInfo');
-		return userInfo || { uid: '' };
-	} catch (e) {
-		return { uid: '' };
-	}
-};
-
-// 提交发布
-const handleSubmit = async () => {
-	if (!canPublish.value) {
-		uni.showToast({
-			title: '请填写标题和内容',
-			icon: 'none',
-			duration: 2000
-		});
-		return;
-	}
-
-	// 显示加载中
-	uni.showLoading({
-		title: '发布中...',
-		mask: true
-	});
-
-	try {
-		const userInfo = getUserInfo();
-
-		const res = await post('/forum/insertArticle', {
-			uid: userInfo.uid || '',
-			title: titleStr.value.trim(),
-			content: contentStr.value.trim()
-		});
-
-		// 发布成功
-		uni.hideLoading();
-		uni.showToast({
-			title: '发布成功',
-			icon: 'success',
-			duration: 1500
-		});
-
-		// 延迟返回，让用户看到成功提示
-		setTimeout(() => {
-			uni.navigateBack({
-				delta: 1
-			});
-		}, 1500);
-	} catch (error) {
-		console.error('发布失败:', error);
-		uni.hideLoading();
-		uni.showToast({
-			title: '发布失败，请重试',
-			icon: 'error',
-			duration: 2000
-		});
-	}
-};
-
-// 页面加载
-onLoad(() => {
-	// 页面加载时的逻辑（如果有）
-});
+<script>
+import { post } from '@/utils/request'
+export default {
+  data() {
+    return {
+      titleStr: '',
+      contentStr: ''
+    }
+  },
+  computed: {
+    canPublish() {
+      return this.titleStr.trim().length > 0 && this.contentStr.trim().length > 0
+    }
+  },
+  methods: {
+    getUserInfo() {
+      try {
+        const userInfo = uni.getStorageSync('userInfo')
+        return userInfo || { uid: '' }
+      } catch (e) {
+        return { uid: '' }
+      }
+    },
+    handleSubmit() {
+      if (!this.canPublish) {
+        uni.showToast({
+          title: '请填写标题和内容',
+          icon: 'none',
+          duration: 2000
+        })
+        return
+      }
+      uni.showLoading({
+        title: '发布中...',
+        mask: true
+      })
+      const userInfo = this.getUserInfo()
+      if (!userInfo || !userInfo.uid) {
+        uni.hideLoading()
+        uni.showToast({
+          title: '请先登录',
+          icon: 'none'
+        })
+        return
+      }
+      post('/forum/insertArticle', {
+        uid: userInfo.uid,
+        title: this.titleStr.trim(),
+        content: this.contentStr.trim()
+      })
+        .then(() => {
+          uni.hideLoading()
+          uni.showToast({
+            title: '发布成功',
+            icon: 'success',
+            duration: 1500
+          })
+          setTimeout(() => {
+            uni.switchTab({
+              url: '/pages/forum/index'
+            })
+          }, 1500)
+        })
+        .catch((error) => {
+          console.error('发布失败:', error)
+          uni.hideLoading()
+          uni.showToast({
+            title: '发布失败，请重试',
+            icon: 'error',
+            duration: 2000
+          })
+        })
+    }
+  },
+  onLoad() {
+    const user = uni.getStorageSync('userInfo')
+    if (!user || !user.uid) {
+      uni.showToast({ title: '请先登录', icon: 'none' })
+      setTimeout(() => {
+        uni.navigateTo({ url: '/pages/login/index' })
+      }, 400)
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .publish-container {
 	min-height: 100vh;
-	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+	position: relative;
 	padding-bottom: 100rpx;
+}
+
+.page-content {
+	position: relative;
+	z-index: 2;
+}
+
+.page-bg {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.page-bg-mask {
+	position: fixed;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62));
+	z-index: 1;
+	pointer-events: none;
 }
 
 // 自定义导航栏
@@ -200,7 +225,7 @@ onLoad(() => {
 	border-radius: 24rpx;
 	margin: 32rpx;
 	padding: 40rpx;
-	box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.15);
+	box-shadow: 0 8rpx 26rpx rgba(24, 71, 118, 0.1);
 	position: relative;
 	overflow: hidden;
 
@@ -211,7 +236,7 @@ onLoad(() => {
 		left: 0;
 		right: 0;
 		height: 4rpx;
-		background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+		background: linear-gradient(90deg, #2b7de9 0%, #4ca0f1 100%);
 	}
 }
 
@@ -254,9 +279,9 @@ onLoad(() => {
 	transition: all 0.3s ease;
 
 	&:focus {
-		border-color: #667eea;
+		border-color: #2b7de9;
 		background: #fff;
-		box-shadow: 0 0 0 3rpx rgba(102, 126, 234, 0.1);
+		box-shadow: 0 0 0 3rpx rgba(43, 125, 233, 0.1);
 	}
 }
 
@@ -273,9 +298,9 @@ onLoad(() => {
 	transition: all 0.3s ease;
 
 	&:focus {
-		border-color: #667eea;
+		border-color: #2b7de9;
 		background: #fff;
-		box-shadow: 0 0 0 3rpx rgba(102, 126, 234, 0.1);
+		box-shadow: 0 0 0 3rpx rgba(43, 125, 233, 0.1);
 	}
 }
 
@@ -303,7 +328,8 @@ onLoad(() => {
 	bottom: 0;
 	left: 0;
 	right: 0;
-	background: #fff;
+	background: rgba(255, 255, 255, 0.9);
+	backdrop-filter: blur(4rpx);
 	padding: 20rpx 32rpx;
 	box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
 	z-index: 10;
@@ -314,7 +340,8 @@ onLoad(() => {
 	align-items: center;
 	justify-content: center;
 	height: 88rpx;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	background: linear-gradient(135deg, #2b7de9 0%, #4ca0f1 100%);
+	box-shadow: 0 4rpx 16rpx rgba(43, 125, 233, 0.24);
 	border-radius: 44rpx;
 	transition: all 0.3s ease;
 
@@ -345,9 +372,9 @@ onLoad(() => {
 .tips-section {
 	margin: 40rpx 32rpx;
 	padding: 32rpx;
-	background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+	background: linear-gradient(135deg, rgba(43, 125, 233, 0.1) 0%, rgba(76, 160, 241, 0.1) 100%);
 	border-radius: 20rpx;
-	border-left: 6rpx solid #667eea;
+	border-left: 6rpx solid #2b7de9;
 }
 
 .tip-item {

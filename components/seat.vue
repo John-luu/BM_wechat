@@ -65,55 +65,49 @@
 	</view>
 </template>
 
-<script setup>
-import { computed } from 'vue';
-
-const props = defineProps({
-	item: {
-		type: Object,
-		default: () => ({})
-	}
-});
-
-// 获取颜色
-const getColor = (state) => {
-	switch (state) {
-		case 0:
-			return '#31af0a'; // 可用 - 绿色
-		case 1:
-			return '#8e8e93'; // 不可用/有约 - 灰色
-		default:
-			return '#ff3b30'; // 占用 - 红色
-	}
-};
-
-// 获取座位标签
-const getSeatLabel = (item) => {
-	return `${item.row}排${item.column}列`;
-};
-
-// 获取座位编号
-const getSeatNumber = (item) => {
-	return `${item.row}-${item.column}`;
-};
-
-// 获取桌子编号
-const getTableNumber = (item) => {
-	return `T${item.row}-${item.column}`;
-};
-
-// 计算状态文本
-const statusText = computed(() => {
-	const state = props.item.state;
-	switch (state) {
-		case 0:
-			return '可用';
-		case 1:
-			return '有约';
-		default:
-			return '占用';
-	}
-});
+<script>
+export default {
+  props: {
+    item: {
+      type: Object,
+      default: () => ({})
+    }
+  },
+  computed: {
+    statusText() {
+      const state = this.item.state
+      switch (state) {
+        case 0:
+          return '可用'
+        case 1:
+          return '有约'
+        default:
+          return '占用'
+      }
+    }
+  },
+  methods: {
+    getColor(state) {
+      switch (state) {
+        case 0:
+          return '#31af0a'
+        case 1:
+          return '#8e8e93'
+        default:
+          return '#ff3b30'
+      }
+    },
+    getSeatLabel(item) {
+      return `${item.row}排${item.column}列`
+    },
+    getSeatNumber(item) {
+      return `${item.row}-${item.column}`
+    },
+    getTableNumber(item) {
+      return `T${item.row}-${item.column}`
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -154,9 +148,10 @@ const statusText = computed(() => {
 
 	.seat-icon-container {
 		position: relative;
-		width: 40rpx;
-		height: 40rpx;
-		margin-bottom: 8rpx;
+		/* 椅子整体再缩小一点，让格子更干净 */
+		width: 46rpx;
+		height: 46rpx;
+		margin-bottom: 6rpx;
 	}
 
 	.seat-icon {
@@ -170,30 +165,44 @@ const statusText = computed(() => {
 		height: 100%;
 		position: relative;
 
+		/* 椅子：上面是宽靠背，中间是坐垫，下面两条椅腿，整体更直观 */
 		.seat-top {
 			position: absolute;
-			top: 0;
-			left: 30%;
-			width: 40%;
-			height: 20%;
-			border-radius: 6rpx 6rpx 0 0;
+			top: 2rpx;
+			left: 10%;
+			width: 80%;
+			height: 30%;
+			border-radius: 8rpx 8rpx 4rpx 4rpx;
 		}
 
 		.seat-middle {
 			position: absolute;
-			top: 20%;
-			left: 10%;
-			width: 80%;
-			height: 50%;
+			top: 40%;
+			left: 15%;
+			width: 70%;
+			height: 28%;
 			border-radius: 6rpx;
 		}
 
 		.seat-bottom {
 			position: absolute;
-			bottom: 0;
-			left: 40%;
-			width: 20%;
-			height: 30%;
+			bottom: 2rpx;
+			left: 18%;
+			width: 64%;
+			height: 22%;
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-end;
+
+			&::before,
+			&::after {
+				content: '';
+				display: block;
+				width: 8rpx;
+				height: 100%;
+				border-radius: 4rpx;
+				background-color: inherit;
+			}
 		}
 	}
 
@@ -209,7 +218,7 @@ const statusText = computed(() => {
 	}
 
 	.seat-number {
-		font-size: 18rpx;
+		font-size: 16rpx;
 		font-weight: 600;
 		color: #1d1d1f;
 		opacity: 0.8;
@@ -238,18 +247,19 @@ const statusText = computed(() => {
 	.table-main {
 		position: relative;
 		z-index: 2;
-		width: 60%;
-		height: 60%;
+		/* 使用固定尺寸，避免百分比在小程序里不生效 */
+		width: 60rpx;
+		height: 46rpx;
 	}
 
 	.table-top {
 		width: 100%;
 		height: 70%;
-		background: linear-gradient(135deg, #8b7355 0%, #6d5c46 100%);
-		border-radius: 8rpx;
+		background: linear-gradient(135deg, #e0b877 0%, #c79755 100%);
+		border-radius: 10rpx;
 		position: relative;
 		overflow: hidden;
-		box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.2);
+		box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.22);
 
 		.table-surface {
 			width: 100%;
@@ -286,13 +296,13 @@ const statusText = computed(() => {
 	.table-legs {
 		display: flex;
 		justify-content: space-between;
-		padding: 0 15%;
+		padding: 0 18%;
 		margin-top: 4rpx;
 
 		.leg {
 			width: 6rpx;
-			height: 20rpx;
-			background: linear-gradient(to bottom, #6d5c46 0%, #5a4c3a 100%);
+			height: 18rpx;
+			background: linear-gradient(to bottom, #b68a52 0%, #8b6230 100%);
 			border-radius: 3rpx;
 
 			&:nth-child(1),

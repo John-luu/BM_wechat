@@ -1,5 +1,9 @@
 <template>
 	<view class="page">
+		<image class="page-bg" src="/static/hs-campus.jpg" mode="aspectFill" />
+		<view class="page-bg-mask"></view>
+		<view class="page-content">
+
 		<!-- 帖子内容 -->
 		<view class="card post-card" v-if="item">
 			<view class="post-title">{{ item.title }}</view>
@@ -27,66 +31,95 @@
 			<input class="reply-input" v-model="contentStr" placeholder="写下你的回复…" confirm-type="send" @confirm="submit" />
 			<view class="send-btn" @tap="submit">发送</view>
 		</view>
+		</view>
 	</view>
 </template>
 
-<script setup>
-import { onLoad } from '@dcloudio/uni-app';
-import { ref } from 'vue';
-import { post } from '@/utils/request';
-
-const item = ref(null);
-const commentRows = ref([]);
-const contentStr = ref('');
-
-// 加载评论
-const update = async () => {
-	if (!item.value) return;
-	const res = await post('/forum/getComment', {
-		aid: item.value.id
-	});
-	commentRows.value = res.rows || [];
-};
-
-// 提交评论
-const submit = async () => {
-	if (!contentStr.value.trim()) {
-		uni.showToast({ title: '请输入内容', icon: 'none' });
-		return;
-	}
-
-	await post('/forum/insertComment', {
-		aid: item.value.id,
-		uid: uni.getStorageSync('user')?.uid,
-		content: contentStr.value
-	});
-
-	uni.showToast({ title: '发布成功', icon: 'success' });
-	contentStr.value = '';
-	update();
-};
-
-// 时间格式化
-const formatTime = (time) => {
-	const diff = Date.now() - new Date(time).getTime();
-	if (diff < 60000) return '刚刚';
-	if (diff < 3600000) return `${Math.floor(diff / 60000)}分钟前`;
-	if (diff < 86400000) return `${Math.floor(diff / 3600000)}小时前`;
-	return new Date(time).toLocaleDateString();
-};
-
-// 页面加载
-onLoad(() => {
-	item.value = JSON.parse(uni.getStorageSync('forum'));
-	update();
-});
+<script>
+import { post } from '@/utils/request'
+export default {
+  data() {
+    return {
+      item: null,
+      commentRows: [],
+      contentStr: ''
+    }
+  },
+  methods: {
+    update() {
+      if (!this.item) return
+      post('/forum/getComment', { aid: this.item.id }).then((res) => {
+        this.commentRows = res.rows || []
+      })
+    },
+    submit() {
+      if (!this.contentStr.trim()) {
+        uni.showToast({ title: '请输入内容', icon: 'none' })
+        return
+      }
+      const userInfo = uni.getStorageSync('userInfo') || {}
+      post('/forum/insertComment', {
+        aid: this.item.id,
+        uid: userInfo.uid,
+        content: this.contentStr
+      }).then(() => {
+        uni.showToast({ title: '发布成功', icon: 'success' })
+        this.contentStr = ''
+        this.update()
+      })
+    },
+    formatTime(time) {
+      const diff = Date.now() - new Date(time).getTime()
+      if (diff < 60000) return '刚刚'
+      if (diff < 3600000) return `${Math.floor(diff / 60000)}分钟前`
+      if (diff < 86400000) return `${Math.floor(diff / 3600000)}小时前`
+      const d = new Date(time)
+      const mm = String(d.getMonth() + 1).padStart(2, '0')
+      const dd = String(d.getDate()).padStart(2, '0')
+      const hh = String(d.getHours()).padStart(2, '0')
+      const mi = String(d.getMinutes()).padStart(2, '0')
+      return `${mm}-${dd} ${hh}:${mi}`
+    }
+  },
+  onLoad() {
+    try {
+      const raw = uni.getStorageSync('forum')
+      this.item = raw ? JSON.parse(raw) : null
+    } catch (e) {
+      this.item = null
+    }
+    this.update()
+  }
+}
 </script>
 
 <style scoped lang="scss">
 .page {
-	background: #f5f6f7;
+	position: relative;
 	min-height: 100vh;
 	padding-bottom: 120rpx;
+}
+
+.page-content {
+	position: relative;
+	z-index: 2;
+}
+
+.page-bg {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.page-bg-mask {
+	position: fixed;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62));
+	z-index: 1;
+	pointer-events: none;
 }
 
 /* 顶部导航 */
@@ -110,6 +143,7 @@ onLoad(() => {
 	border-radius: 24rpx;
 	padding: 32rpx;
 	margin: 24rpx;
+	box-shadow: 0 6rpx 20rpx rgba(24, 71, 118, 0.08);
 }
 
 /* 帖子 */
@@ -153,7 +187,7 @@ onLoad(() => {
 
 .username {
 	font-size: 26rpx;
-	color: #007aff;
+	color: #2b7de9;
 }
 
 .time {
@@ -200,7 +234,7 @@ onLoad(() => {
 	padding: 0 32rpx;
 	height: 72rpx;
 	line-height: 72rpx;
-	background: #007aff;
+	background: linear-gradient(135deg, #2b7de9 0%, #4ca0f1 100%);
 	color: #fff;
 	border-radius: 36rpx;
 	font-size: 26rpx;

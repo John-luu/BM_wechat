@@ -1,16 +1,22 @@
 <template>
-	<view class="area-wrapper">
+	<view class="area-wrapper" :style="wrapperStyleStr">
 		<!-- 底部空白网格 -->
-		<view class="room" :style="gridStyle">
-			<view v-for="(item, index) in blankRows" :key="index" class="grid-item" @tap="blankClick(index)">
-				<view v-if="!item.show" class="seat" :class="getBatchSeatClass(index)">
-					<view v-if="isSelectedInBatch(index)" class="batch-selected-indicator">✓</view>
+		<view class="room" :style="containerStyleStr">
+			<view
+        v-for="(item, index) in blankRows"
+        :key="index"
+        class="grid-item"
+        :style="blankStylesStr[index]"
+        @tap="blankClick(index)"
+      >
+				<view v-if="!item.show" class="seat" :class="batchSeatClasses[index]">
+					<view v-if="batchSelectedFlags[index]" class="batch-selected-indicator">✓</view>
 				</view>
 
 				<!-- 替换 el-popover 为 uni-popup -->
 				<view v-else>
-					<view class="seat" :class="[index === lastBlankIndex ? 'seat-select' : '', getBatchSeatClass(index)]">
-						<view v-if="isSelectedInBatch(index)" class="batch-selected-indicator">✓</view>
+					<view class="seat" :class="[index === lastBlankIndex ? 'seat-select' : '', batchSeatClasses[index]]">
+						<view v-if="batchSelectedFlags[index]" class="batch-selected-indicator">✓</view>
 					</view>
 
 					<!-- 弹出菜单 -->
@@ -24,15 +30,12 @@
 		</view>
 
 		<!-- 座位层 -->
-		<view class="room overlay" :style="gridStyle">
+		<view class="room overlay" :style="containerStyleStr">
 			<view
 				v-for="(item, index) in seatRows"
 				:key="index"
 				class="grid-item"
-				:style="{
-					gridRow: item.row,
-					gridColumn: item.column
-				}"
+				:style="seatStylesStr[index]"
 				@tap="seatClick(index)"
 			>
 				<SeatComponent v-if="!item.show" :item="item" />
@@ -53,232 +56,228 @@
 	</view>
 </template>
 
-<script setup lang="ts">
-import { computed, onMounted, onUnmounted, reactive, ref, watch, nextTick } from 'vue';
-import { onShow, onHide } from '@dcloudio/uni-app';
-
-// 导入 uni-popup
-import uniPopup from '@dcloudio/uni-ui/lib/uni-popup/uni-popup.vue';
-
-/* ================= props ================= */
-interface BatchPosition {
-	row: number;
-	column: number;
+<script>
+import uniPopup from '@dcloudio/uni-ui/lib/uni-popup/uni-popup.vue'
+import SeatComponent from '@/components/seat.vue'
+export default {
+  components: { uniPopup, SeatComponent },
+  props: {
+    manageMode: { type: Boolean, default: false },
+    batchMode: { type: Boolean, default: false },
+    seatRows: { type: Array, default: () => [] },
+    rows: { type: Number, default: 0 },
+    columns: { type: Number, default: 0 },
+    batchSelected: { type: Array, default: () => [] }
+  },
+  data() {
+    return {
+      blankRows: [],
+      lastBlankIndex: -1,
+      currentSeatIndex: -1,
+      currentBlankIndex: -1
+    }
+  },
+  computed: {
+    blankCount() {
+      return (this.blankRows || []).length
+    },
+    seatCount() {
+      return (this.seatRows || []).length
+    },
+    // mp-weixin 对 style 绑定对象兼容性不稳定，这里统一输出 style 字符串，避免 left/top 失效导致堆叠
+    wrapperStyleStr() {
+      const cell = 80
+      const padding = 16 // room 左右各 8rpx
+      const w = this.columns * cell + padding
+      const h = this.rows * cell + padding
+      return `width:${w}rpx;height:${h}rpx;`
+    },
+    containerStyleStr() {
+      const cell = 80
+      const w = this.columns * cell
+      const h = this.rows * cell
+      return `width:${w}rpx;height:${h}rpx;`
+    },
+    blankStylesStr() {
+      const styles = []
+      const cell = 80
+      const total = this.rows * this.columns
+      for (let i = 0; i < total; i++) {
+        const realIndex = i + 1
+        const column = realIndex % this.columns === 0 ? this.columns : realIndex % this.columns
+        const row = realIndex % this.columns === 0 ? Math.trunc(realIndex / this.columns) : Math.trunc(realIndex / this.columns) + 1
+        styles.push(`left:${(column - 1) * cell}rpx;top:${(row - 1) * cell}rpx;`)
+      }
+      return styles
+    },
+    seatStylesStr() {
+      const cell = 80
+      return (this.seatRows || []).map((item) => `left:${(item.column - 1) * cell}rpx;top:${(item.row - 1) * cell}rpx;`)
+    },
+    batchSelectedFlags() {
+      const total = this.rows * this.columns
+      const flags = new Array(total).fill(false)
+      if (!this.batchMode || !this.batchSelected || !this.batchSelected.length) return flags
+      this.batchSelected.forEach((pos) => {
+        const row = pos.row
+        const column = pos.column
+        if (row >= 1 && row <= this.rows && column >= 1 && column <= this.columns) {
+          const index = (row - 1) * this.columns + (column - 1)
+          flags[index] = true
+        }
+      })
+      return flags
+    },
+    batchSeatClasses() {
+      return this.batchSelectedFlags.map((flag) => (flag ? 'batch-selected' : ''))
+    }
+  },
+  methods: {
+    calcRowColumn(index) {
+      const realIndex = index + 1
+      const column = realIndex % this.columns === 0 ? this.columns : realIndex % this.columns
+      const row = realIndex % this.columns === 0 ? Math.trunc(realIndex / this.columns) : Math.trunc(realIndex / this.columns) + 1
+      return { realIndex, row, column }
+    },
+    isSelectedInBatch(index) {
+      if (!this.batchMode || !this.batchSelected || !this.batchSelected.length) return false
+      const { row, column } = this.calcRowColumn(index)
+      return this.batchSelected.some((item) => item.row === row && item.column === column)
+    },
+    getBatchSeatClass(index) {
+      if (!this.batchMode) return ''
+      return this.isSelectedInBatch(index) ? 'batch-selected' : ''
+    },
+    closeLastPop() {
+      this.blankRows.forEach((i) => (i.show = false))
+      this.seatRows.forEach((i) => (i.show = false))
+      this.currentSeatIndex = -1
+      this.currentBlankIndex = -1
+    },
+    seatClick(index) {
+      if (this.batchMode) {
+        this.$emit('seatClick', index)
+        return
+      }
+      this.closeLastPop()
+      const seat = this.seatRows[index]
+      if (!seat) return
+      seat.show = true
+      this.currentSeatIndex = index
+      this.$nextTick(() => {
+        if (this.$refs.seatPopup && this.$refs.seatPopup[index]) {
+          this.$refs.seatPopup[index].open()
+        }
+      })
+      this.$emit('seatClick', index)
+    },
+    blankClick(index) {
+      if (!this.manageMode) return
+      this.lastBlankIndex = index
+      const { realIndex, row, column } = this.calcRowColumn(index)
+      if (this.batchMode) {
+        this.$emit('blankClick', realIndex, row, column)
+        return
+      }
+      this.closeLastPop()
+      const blank = this.blankRows[index]
+      if (!blank) return
+      blank.show = true
+      this.currentBlankIndex = index
+      this.$nextTick(() => {
+        if (this.$refs.blankPopup && this.$refs.blankPopup[index]) {
+          this.$refs.blankPopup[index].open()
+        }
+      })
+      this.$emit('blankClick', realIndex, row, column)
+    },
+    closeSeatPop(index) {
+      if (this.currentSeatIndex === index && this.seatRows[index]) {
+        this.seatRows[index].show = false
+        this.currentSeatIndex = -1
+      }
+    },
+    closeBlankPop(index) {
+      if (this.currentBlankIndex === index && this.blankRows[index]) {
+        this.blankRows[index].show = false
+        this.currentBlankIndex = -1
+      }
+    },
+    initBlankRows() {
+      this.blankRows.length = 0
+      const total = this.rows * this.columns
+      for (let i = 0; i < total; i++) {
+        this.blankRows.push({ show: false })
+      }
+    },
+    closeOnOutside() {
+      this.closeLastPop()
+    }
+  },
+  watch: {
+    rows: {
+      handler() {
+        this.initBlankRows()
+      },
+      immediate: true
+    },
+    columns: {
+      handler() {
+        this.initBlankRows()
+      },
+      immediate: true
+    },
+    seatRows() {
+      this.lastBlankIndex = -1
+      this.currentSeatIndex = -1
+      this.currentBlankIndex = -1
+    },
+    batchSelected: {
+      handler() {},
+      deep: true
+    }
+  },
+  mounted() {
+    this.initBlankRows()
+    const first = (this.seatRows || [])[0]
+    console.log(
+      '[Area] mounted rows:',
+      this.rows,
+      'columns:',
+      this.columns,
+      'blankRows:',
+      this.blankRows.length,
+      'seatRows:',
+      (this.seatRows || []).length,
+      'wrapper:',
+      this.wrapperStyleStr,
+      'firstSeat:',
+      first ? `${first.row},${first.column},type=${first.type},state=${first.state}` : 'none'
+    )
+  },
+  beforeDestroy() {
+    this.closeLastPop()
+  }
 }
-
-interface SeatItem {
-	row: number;
-	column: number;
-	show: boolean;
-	[key: string]: any;
-}
-
-const props = withDefaults(
-	defineProps<{
-		manageMode?: boolean;
-		batchMode?: boolean;
-		seatRows: SeatItem[];
-		rows: number;
-		columns: number;
-		batchSelected?: BatchPosition[];
-	}>(),
-	{
-		manageMode: false,
-		batchMode: false,
-		seatRows: () => [],
-		rows: 0,
-		columns: 0,
-		batchSelected: () => []
-	}
-);
-
-const emit = defineEmits<{
-	(e: 'seatClick', index: number): void;
-	(e: 'blankClick', realIndex: number, row: number, column: number): void;
-}>();
-
-/* ================= state ================= */
-const blankRows = reactive<{ show: boolean }[]>([]);
-const lastBlankIndex = ref(-1);
-const currentSeatIndex = ref(-1);
-const currentBlankIndex = ref(-1);
-
-// popup refs
-const seatPopup = ref<any>(null);
-const blankPopup = ref<any>(null);
-
-/* ================= utils ================= */
-const calcRowColumn = (index: number) => {
-	const realIndex = index + 1;
-	const column = realIndex % props.columns === 0 ? props.columns : realIndex % props.columns;
-	const row = realIndex % props.columns === 0 ? Math.trunc(realIndex / props.columns) : Math.trunc(realIndex / props.columns) + 1;
-
-	return { realIndex, row, column };
-};
-
-/* ================= methods ================= */
-const isSelectedInBatch = (index: number) => {
-	if (!props.batchMode || !props.batchSelected?.length) return false;
-	const { row, column } = calcRowColumn(index);
-	return props.batchSelected.some((item) => item.row === row && item.column === column);
-};
-
-const getBatchSeatClass = (index: number) => {
-	if (!props.batchMode) return '';
-	return isSelectedInBatch(index) ? 'batch-selected' : '';
-};
-
-const closeLastPop = () => {
-	blankRows.forEach((i) => (i.show = false));
-	props.seatRows.forEach((i) => (i.show = false));
-	currentSeatIndex.value = -1;
-	currentBlankIndex.value = -1;
-};
-
-// 暴露方法给父组件
-defineExpose({
-	closeLastPop
-});
-
-const seatClick = (index: number) => {
-	if (props.batchMode) {
-		emit('seatClick', index);
-		return;
-	}
-
-	closeLastPop();
-	const seat = props.seatRows[index];
-	if (!seat) return;
-
-	seat.show = true;
-	currentSeatIndex.value = index;
-
-	// 延迟打开 popup，确保 DOM 更新
-	nextTick(() => {
-		if (seatPopup.value && seatPopup.value[index]) {
-			seatPopup.value[index].open();
-		}
-	});
-
-	emit('seatClick', index);
-};
-
-const blankClick = (index: number) => {
-	if (!props.manageMode) return;
-
-	lastBlankIndex.value = index;
-	const { realIndex, row, column } = calcRowColumn(index);
-
-	if (props.batchMode) {
-		emit('blankClick', realIndex, row, column);
-		return;
-	}
-
-	closeLastPop();
-	const blank = blankRows[index];
-	if (!blank) return;
-
-	blank.show = true;
-	currentBlankIndex.value = index;
-
-	// 延迟打开 popup，确保 DOM 更新
-	nextTick(() => {
-		if (blankPopup.value && blankPopup.value[index]) {
-			blankPopup.value[index].open();
-		}
-	});
-
-	emit('blankClick', realIndex, row, column);
-};
-
-// 关闭座位 popup
-const closeSeatPop = (index: number) => {
-	if (currentSeatIndex.value === index && props.seatRows[index]) {
-		props.seatRows[index].show = false;
-		currentSeatIndex.value = -1;
-	}
-};
-
-// 关闭空白 popup
-const closeBlankPop = (index: number) => {
-	if (currentBlankIndex.value === index && blankRows[index]) {
-		blankRows[index].show = false;
-		currentBlankIndex.value = -1;
-	}
-};
-
-const initBlankRows = () => {
-	blankRows.length = 0;
-	const total = props.rows * props.columns;
-	for (let i = 0; i < total; i++) {
-		blankRows.push({ show: false });
-	}
-};
-
-const closeOnOutside = () => {
-	closeLastPop();
-};
-
-/* ================= lifecycle ================= */
-onMounted(() => {
-	initBlankRows();
-	// 微信小程序中不需要全局点击事件，uni-popup 自带 mask-click 处理
-});
-
-onUnmounted(() => {
-	closeLastPop();
-});
-
-/* ================= watch ================= */
-watch(
-	() => [props.rows, props.columns],
-	() => initBlankRows(),
-	{ immediate: true }
-);
-
-watch(
-	() => props.seatRows,
-	() => {
-		lastBlankIndex.value = -1;
-		currentSeatIndex.value = -1;
-		currentBlankIndex.value = -1;
-	}
-);
-
-watch(
-	() => props.batchSelected,
-	() => {},
-	{ deep: true }
-);
-
-/* ================= computed ================= */
-const gridStyle = computed(() => ({
-	gridTemplateRows: `repeat(${props.rows}, 80rpx)`,
-	gridTemplateColumns: `repeat(${props.columns}, 80rpx)`
-}));
 </script>
 
 <style lang="scss" scoped>
 .area-wrapper {
 	position: relative;
-	width: max-content;
-	height: max-content;
+	display: inline-block;
 	border-radius: 16rpx;
 	overflow: hidden;
 	box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
 }
 
 .room {
-	display: grid;
+	position: relative;
 	position: relative;
 
-	/* 单个格子尺寸（和 gridStyle 保持一致） */
-	--cell-size: 80rpx;
-
 	/* 网格背景 - 高级渐变样式 */
-	background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-	background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-	background-size: var(--cell-size) var(--cell-size);
+	background: #fff;
+	background-image: linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+	background-size: 80rpx 80rpx;
 	border-radius: 16rpx;
 	padding: 8rpx;
 }
@@ -299,9 +298,9 @@ const gridStyle = computed(() => ({
 }
 
 .grid-item {
-	position: relative;
-	width: 100%;
-	height: 100%;
+	position: absolute;
+	width: 80rpx;
+	height: 80rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -311,8 +310,8 @@ const gridStyle = computed(() => ({
 	width: 72rpx;
 	height: 72rpx;
 	border-radius: 12rpx;
-	background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-	border: 2rpx solid #e9ecef;
+	background: #eef2ff;
+	border: 2rpx solid #9aa6b2;
 	position: relative;
 	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
@@ -325,7 +324,7 @@ const gridStyle = computed(() => ({
 	&.seat-select {
 		border-color: #007aff;
 		box-shadow: 0 0 0 3rpx rgba(0, 122, 255, 0.2);
-		background: linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(0, 122, 255, 0.05) 100%);
+		background: #dbeafe;
 	}
 }
 
@@ -387,8 +386,6 @@ const gridStyle = computed(() => ({
 @media (max-width: 750rpx) {
 	.room {
 		--cell-size: 70rpx;
-		grid-template-rows: repeat(v-bind('props.rows'), 70rpx);
-		grid-template-columns: repeat(v-bind('props.columns'), 70rpx);
 	}
 
 	.seat {

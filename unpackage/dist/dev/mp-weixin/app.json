@@ -4,36 +4,43 @@
     "pages/reservation/index",
     "pages/mine/index",
     "pages/forumInfo/index",
-    "pages/publicForum/index"
+    "pages/publicForum/index",
+    "pages/login/index",
+    "pages/seatMap/index",
+    "pages/seat/signed",
+    "pages/reservationRecord/index",
+    "pages/account/index",
+    "pages/scoreRecord/index"
   ],
+  "subPackages": [],
   "window": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "UniApp",
-    "navigationBarBackgroundColor": "#F8F8F8",
-    "backgroundColor": "#F8F8F8"
+    "navigationBarTitleText": "韩师图书馆",
+    "navigationBarBackgroundColor": "#F2F7FF",
+    "backgroundColor": "#F2F7FF"
   },
   "tabBar": {
-    "color": "#7A7E83",
-    "selectedColor": "#409EFF",
+    "color": "#6E7F97",
+    "selectedColor": "#2B7DE9",
     "borderStyle": "black",
-    "backgroundColor": "#ffffff",
+    "backgroundColor": "#FDFEFF",
     "list": [
       {
         "pagePath": "pages/forum/index",
-        "iconPath": "static/logo.png",
-        "selectedIconPath": "static/logo.png",
+        "iconPath": "static/hs-logo.png",
+        "selectedIconPath": "static/hs-logo.png",
         "text": "论坛"
       },
       {
         "pagePath": "pages/reservation/index",
-        "iconPath": "static/logo.png",
-        "selectedIconPath": "static/logo.png",
+        "iconPath": "static/hs-logo.png",
+        "selectedIconPath": "static/hs-logo.png",
         "text": "座位"
       },
       {
         "pagePath": "pages/mine/index",
-        "iconPath": "static/logo.png",
-        "selectedIconPath": "static/logo.png",
+        "iconPath": "static/hs-logo.png",
+        "selectedIconPath": "static/hs-logo.png",
         "text": "我的"
       }
     ]

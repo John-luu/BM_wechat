@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /**
  * 这里是uni-app内置的常用样式变量
  *
@@ -37,7 +38,9 @@
 }
 .uni-popup .uni-popup__wrapper.left, .uni-popup .uni-popup__wrapper.right {
   padding-top: 0;
-  flex: 1;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+          flex: 1;
 }
 .fixforpc-z-index {
   z-index: 999;
@@ -45,3 +48,4 @@
 .fixforpc-top {
   top: 0;
 }
+

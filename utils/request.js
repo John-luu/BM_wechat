@@ -39,7 +39,8 @@ export const request = (options) => {
 				if (res.statusCode === 200) {
 					resolve(res.data)
 				} else {
-					reject(new Error(`请求失败: ${res.statusCode}`))
+					const msg = res.data && (res.data.msg || res.data.message)
+					reject(new Error(msg || `请求失败: ${res.statusCode}`))
 				}
 			},
 			fail: (error) => {

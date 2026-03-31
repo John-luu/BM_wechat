@@ -1,327 +1,722 @@
+(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pages/reservation/index"],{
+
+/***/ 25:
+/*!*****************************************************************************!*\
+  !*** D:/workspace/BM_wechat/main.js?{"page":"pages%2Freservation%2Findex"} ***!
+  \*****************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
 "use strict";
-const common_vendor = require("../../common/vendor.js");
-const utils_request = require("../../utils/request.js");
-if (!Math) {
-  (ToggleArea + HeadTip + Area)();
+/* WEBPACK VAR INJECTION */(function(createPage) {__webpack_require__(/*! uni-pages */ 4);
+var _vue = _interopRequireDefault(__webpack_require__(/*! vue */ 2));
+var _index = _interopRequireDefault(__webpack_require__(/*! ./pages/reservation/index.vue */ 26));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}
+createPage(_index.default);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["createPage"]))
+
+/***/ }),
+
+/***/ 26:
+/*!**********************************************************!*\
+  !*** D:/workspace/BM_wechat/pages/reservation/index.vue ***!
+  \**********************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./index.vue?vue&type=template&id=f5e463b4&scoped=true& */ 27);
+/* harmony import */ var _index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./index.vue?vue&type=script&lang=js& */ 29);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./index.vue?vue&type=style&index=0&id=f5e463b4&lang=scss&scoped=true& */ 31);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 10);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "f5e463b4",
+  null,
+  false,
+  _index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "pages/reservation/index.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 27:
+/*!*****************************************************************************************************!*\
+  !*** D:/workspace/BM_wechat/pages/reservation/index.vue?vue&type=template&id=f5e463b4&scoped=true& ***!
+  \*****************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./index.vue?vue&type=template&id=f5e463b4&scoped=true& */ 28);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_template_id_f5e463b4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 28:
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/workspace/BM_wechat/pages/reservation/index.vue?vue&type=template&id=f5e463b4&scoped=true& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  var l0 = _vm.__map(_vm.timeSlots, function(time, index) {
+    var m0 = _vm.isTimeAvailable(time.value)
+    var m1 = _vm.isTimeAvailable(time.value)
+    return {
+      $orig: _vm.__get_orig(time),
+      m0: m0,
+      m1: m1
+    }
+  })
+
+  var m2 = _vm.formatTime(_vm.selectedStartTime)
+  var m3 = _vm.formatTime(_vm.selectedEndTime)
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        l0: l0,
+        m2: m2,
+        m3: m3
+      }
+    }
+  )
 }
-const Area = () => "../../components/area.js";
-const HeadTip = () => "../../components/headTip.js";
-const ToggleArea = () => "../../components/toggleArea.js";
-const _sfc_main = {
-  __name: "index",
-  setup(__props) {
-    const areaRows = common_vendor.ref(null);
-    const seatRows = common_vendor.ref(null);
-    const seatCurIndex = common_vendor.ref(0);
-    const seatName = common_vendor.ref("请选择座位");
-    const score = common_vendor.ref(100);
-    const selectedDateIndex = common_vendor.ref(0);
-    const selectedTimeIndex = common_vendor.ref(-1);
-    const selectedStartTime = common_vendor.ref(null);
-    const selectedEndTime = common_vendor.ref(null);
-    const room = common_vendor.ref(null);
-    const toggleArea = common_vendor.ref(null);
-    const dateOptions = common_vendor.computed(() => {
-      const days = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-      const options = [];
-      for (let i = 0; i < 7; i++) {
-        const date = /* @__PURE__ */ new Date();
-        date.setDate(date.getDate() + i);
-        options.push({
-          date,
-          week: days[date.getDay()],
-          day: date.getDate(),
-          month: date.getMonth() + 1,
-          fullDate: date.toISOString().split("T")[0]
-        });
-      }
-      return options;
-    });
-    const timeSlots = common_vendor.computed(() => {
-      const slots = [];
-      const startHour = 8;
-      const endHour = 22;
-      for (let hour = startHour; hour < endHour; hour++) {
-        for (let minute of [0, 30]) {
-          const timeValue = hour * 60 + minute;
-          const hourStr = hour.toString().padStart(2, "0");
-          const minuteStr = minute === 0 ? "00" : "30";
-          slots.push({
-            label: `${hourStr}:${minuteStr}`,
-            value: timeValue
-          });
-        }
-      }
-      return slots;
-    });
-    const canReserve = common_vendor.computed(() => {
-      return seatName.value !== "请选择座位" && selectedStartTime.value !== null && selectedEndTime.value !== null && selectedEndTime.value > selectedStartTime.value;
-    });
-    const isTimeAvailable = (timeValue) => {
-      const now = /* @__PURE__ */ new Date();
-      const currentMinutes = now.getHours() * 60 + now.getMinutes();
-      if (selectedDateIndex.value === 0) {
-        return timeValue > currentMinutes + 30;
-      }
-      return true;
-    };
-    const selectDate = (index) => {
-      selectedDateIndex.value = index;
-      selectedTimeIndex.value = -1;
-      selectedStartTime.value = null;
-      selectedEndTime.value = null;
-    };
-    const selectTime = (index) => {
-      if (!isTimeAvailable(timeSlots.value[index].value))
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 29:
+/*!***********************************************************************************!*\
+  !*** D:/workspace/BM_wechat/pages/reservation/index.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/babel-loader/lib!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--12-1!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./index.vue?vue&type=script&lang=js& */ 30);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 30:
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--12-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/workspace/BM_wechat/pages/reservation/index.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _request = __webpack_require__(/*! @/utils/request */ 21); //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+var Area = function Area() {__webpack_require__.e(/*! require.ensure | components/area */ "components/area").then((function () {return resolve(__webpack_require__(/*! @/components/area.vue */ 105));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var HeadTip = function HeadTip() {__webpack_require__.e(/*! require.ensure | components/headTip */ "components/headTip").then((function () {return resolve(__webpack_require__(/*! @/components/headTip.vue */ 112));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var ToggleArea = function ToggleArea() {__webpack_require__.e(/*! require.ensure | components/toggleArea */ "components/toggleArea").then((function () {return resolve(__webpack_require__(/*! @/components/toggleArea.vue */ 119));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default = { components: { Area: Area, HeadTip: HeadTip, ToggleArea: ToggleArea }, data: function data() {return { areaRows: null, seatRows: null, seatCurIndex: 0, seatCurSid: null, seatName: '请选择座位', remainingFutureQuota: null, selectedDateIndex: 0, selectedTimeIndex: -1, // 保留，不再作为选中态使用，仅向后兼容
+      selectedStartTime: null, selectedEndTime: null, selectedArea: null, // 新增：支持选择时间段（起止下标）
+      selectedStartIndex: -1, selectedEndIndex: -1, loading: true, navLock: false };}, computed: { dateOptions: function dateOptions() {var days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];var options = [];for (var i = 0; i < 7; i++) {var date = new Date();date.setDate(date.getDate() + i);options.push({ date: date, week: days[date.getDay()], day: date.getDate(), month: date.getMonth() + 1, fullDate: date.toISOString().split('T')[0] });}return options;}, timeSlots: function timeSlots() {var slots = [];var startHour = 8;var endHour = 22;for (var hour = startHour; hour < endHour; hour++) {for (var _i = 0, _arr = [0, 30]; _i < _arr.length; _i++) {var minute = _arr[_i];var timeValue = hour * 60 + minute;var hourStr = hour.toString().padStart(2, '0');var minuteStr = minute === 0 ? '00' : '30';slots.push({ label: "".concat(hourStr, ":").concat(minuteStr), value: timeValue });}}return slots;}, canReserve: function canReserve() {return this.seatName !== '请选择座位' && this.selectedStartTime !== null && this.selectedEndTime !== null && this.selectedEndTime > this.selectedStartTime;}, // 是否可以进入选座页：需要先选好时间段
+    canChooseSeat: function canChooseSeat() {return this.selectedStartTime !== null && this.selectedEndTime !== null && this.selectedEndTime > this.selectedStartTime;} }, methods: { loadCache: function loadCache() {try {var cachedAreas = uni.getStorageSync('areaRowsCache');if (Array.isArray(cachedAreas) && cachedAreas.length) {this.areaRows = cachedAreas;}var cachedQuota = uni.getStorageSync('remainingFutureQuota');if (cachedQuota !== '' && cachedQuota !== null && cachedQuota !== undefined) {this.remainingFutureQuota = Number(cachedQuota);}} catch (e) {}}, isTimeAvailable: function isTimeAvailable(timeValue) {var now = new Date();var currentMinutes = now.getHours() * 60 + now.getMinutes();if (this.selectedDateIndex === 0) {return timeValue > currentMinutes + 30;}return true;}, selectDate: function selectDate(index) {this.selectedDateIndex = index;this.selectedTimeIndex = -1;this.selectedStartTime = null;this.selectedEndTime = null;this.selectedStartIndex = -1;this.selectedEndIndex = -1; // 切换日期后，清空已选座位，避免时间/日期与座位不匹配
+      this.seatName = '请选择座位';this.seatCurIndex = 0;this.seatCurSid = null;}, selectTime: function selectTime(index) {var slot = this.timeSlots[index];if (!slot || !this.isTimeAvailable(slot.value)) return; // 第一次点击（或重新选择）：设置起点，清空终点
+      if (this.selectedStartIndex === -1 || index <= this.selectedStartIndex || this.selectedEndIndex !== -1) {this.selectedStartIndex = index;this.selectedEndIndex = -1;this.selectedStartTime = slot.value;this.selectedEndTime = null;this.selectedTimeIndex = index; // 更改时间段后，需要重新选择座位
+        this.seatName = '请选择座位';
+        this.seatCurIndex = 0;
+        this.seatCurSid = null;
         return;
-      selectedTimeIndex.value = index;
-      const selectedTime = timeSlots.value[index].value;
-      selectedStartTime.value = selectedTime;
-      selectedEndTime.value = selectedTime + 60;
-      if (selectedEndTime.value > 22 * 60) {
-        selectedEndTime.value = 22 * 60;
       }
-    };
-    const formatTime = (minutes) => {
-      const hour = Math.floor(minutes / 60);
-      const minute = minutes % 60;
-      return `${hour.toString().padStart(2, "0")}:${minute === 0 ? "00" : "30"}`;
-    };
-    common_vendor.onLoad(() => {
-      utils_request.get("/public/getArea").then((res) => {
-        areaRows.value = res.rows || [];
-        setTimeout(() => {
-          getSeatRows();
-        }, 100);
-      });
-      getUserScore();
-      togglePage();
-    });
-    common_vendor.onShow(() => {
-      togglePage();
-    });
-    const getUserScore = async () => {
-      try {
-        const userInfo = getUser();
-        if (userInfo == null ? void 0 : userInfo.uid) {
-          const res = await utils_request.post("/user/getScore", { uid: userInfo.uid });
-          if (res.score !== void 0) {
-            score.value = res.score;
-          }
+
+      // 第二次点击（且在起点之后）：设置终点
+      this.selectedEndIndex = index;
+      this.selectedEndTime = slot.value;
+      this.selectedTimeIndex = index;
+    },
+    formatTime: function formatTime(minutes) {
+      var hour = Math.floor(minutes / 60);
+      var minute = minutes % 60;
+      return "".concat(hour.toString().padStart(2, '0'), ":").concat(minute === 0 ? '00' : '30');
+    },
+    loadRemainingQuota: function loadRemainingQuota() {var _this = this;
+      var userInfo = this.getUser();
+      if (!userInfo || !userInfo.uid) {
+        this.remainingFutureQuota = null;
+        return;
+      }
+      (0, _request.post)('/user/getFutureReservationQuota', { uid: userInfo.uid }).
+      then(function (res) {
+        if (res && res.remainingFutureQuota !== undefined && res.remainingFutureQuota !== null) {
+          _this.remainingFutureQuota = Number(res.remainingFutureQuota);
         }
-      } catch (error) {
-        common_vendor.index.__f__("error", "at pages/reservation/index.vue:253", "获取信用分失败:", error);
-      }
-    };
-    const getUser = () => {
+      }).
+      catch(function () {});
+    },
+    getUser: function getUser() {
       try {
-        const userInfo = common_vendor.index.getStorageSync("userInfo");
+        var userInfo = uni.getStorageSync('userInfo');
         return userInfo || {};
       } catch (e) {
         return {};
       }
-    };
-    const submit = async () => {
-      if (!canReserve.value) {
-        common_vendor.index.showToast({
-          title: seatName.value === "请选择座位" ? "请选择座位" : "请选择预约时间",
-          icon: "none"
-        });
+    },
+    submit: function submit() {var _this2 = this;
+      if (!this.canReserve) {
+        uni.showToast({
+          title: this.seatName === '请选择座位' ? '请选择座位' : '请选择预约时间',
+          icon: 'none' });
+
         return;
       }
-      const now = /* @__PURE__ */ new Date();
+      var now = new Date();
       if (now.getHours() >= 22) {
-        common_vendor.index.showToast({
-          title: "22点之后无法预约",
-          icon: "none"
-        });
+        uni.showToast({
+          title: '22点之后无法预约',
+          icon: 'none' });
+
         return;
       }
-      if (selectedStartTime.value === selectedEndTime.value) {
-        common_vendor.index.showToast({
-          title: "请选择有效的时间段",
-          icon: "none"
-        });
+      if (this.selectedStartTime === this.selectedEndTime) {
+        uni.showToast({
+          title: '请选择有效的时间段',
+          icon: 'none' });
+
         return;
       }
-      const userInfo = getUser();
-      if (!(userInfo == null ? void 0 : userInfo.uid)) {
-        common_vendor.index.showToast({
-          title: "请先登录",
-          icon: "none"
-        });
+      var userInfo = this.getUser();
+      if (!userInfo || !userInfo.uid) {
+        uni.showToast({
+          title: '请先登录',
+          icon: 'none' });
+
         return;
       }
-      if (!seatRows.value || !seatRows.value[seatCurIndex.value]) {
-        common_vendor.index.showToast({
-          title: "座位信息无效",
-          icon: "none"
-        });
+      var sid = this.seatCurSid || this.seatRows && this.seatRows[this.seatCurIndex] && this.seatRows[this.seatCurIndex].sid;
+      if (!sid) {
+        uni.showToast({
+          title: '座位信息无效',
+          icon: 'none' });
+
         return;
       }
-      const selectedDate = dateOptions.value[selectedDateIndex.value];
-      const startDate = new Date(selectedDate.date);
-      startDate.setHours(Math.floor(selectedStartTime.value / 60));
-      startDate.setMinutes(selectedStartTime.value % 60);
-      const endDate = new Date(selectedDate.date);
-      endDate.setHours(Math.floor(selectedEndTime.value / 60));
-      endDate.setMinutes(selectedEndTime.value % 60);
-      const reservationData = {
+      var selectedDate = this.dateOptions[this.selectedDateIndex];
+      var startDate = new Date(selectedDate.date);
+      startDate.setHours(Math.floor(this.selectedStartTime / 60));
+      startDate.setMinutes(this.selectedStartTime % 60);
+      var endDate = new Date(selectedDate.date);
+      endDate.setHours(Math.floor(this.selectedEndTime / 60));
+      endDate.setMinutes(this.selectedEndTime % 60);
+      var reservationData = {
         startTime: startDate.getTime(),
         endTime: endDate.getTime(),
         uid: userInfo.uid,
-        sid: seatRows.value[seatCurIndex.value].sid
-      };
-      common_vendor.index.showLoading({ title: "预约中...", mask: true });
-      try {
-        const res = await utils_request.post("/user/addReservation", reservationData);
-        common_vendor.index.hideLoading();
+        sid: sid };
+
+      uni.showLoading({ title: '预约中...', mask: true });
+      (0, _request.post)('/user/addReservation', reservationData).
+      then(function (res) {
+        uni.hideLoading();
         if (res.code === 200) {
-          common_vendor.index.showToast({
-            title: "预约成功",
-            icon: "success",
-            duration: 1500
-          });
-          setTimeout(() => {
-            togglePage();
+          try {
+            if (res.remainingFutureQuota !== undefined && res.remainingFutureQuota !== null) {
+              uni.setStorageSync('remainingFutureQuota', Number(res.remainingFutureQuota));
+              _this2.remainingFutureQuota = Number(res.remainingFutureQuota);
+            }
+          } catch (e) {}
+          uni.showToast({
+            title: '预约成功',
+            icon: 'success',
+            duration: 1500 });
+
+          setTimeout(function () {
+            // 标记本次是“刚刚完成预约”，用于只在这一次跳转到预约成功页
+            try {
+              uni.setStorageSync('justReserved', true);
+            } catch (e) {}
+            _this2.togglePage();
           }, 1500);
         } else {
-          common_vendor.index.showToast({
-            title: res.message || "预约失败，当前已有预约",
-            icon: "error"
-          });
+          var limitText = '预约失败，已超过上限（最多3条未来预约）';
+          var msg = res.msg || res.message || '';
+          uni.showToast({
+            title: msg.includes('上限') ? limitText : msg || '预约失败，请重试',
+            icon: 'none' });
+
         }
-      } catch (error) {
-        common_vendor.index.hideLoading();
-        common_vendor.index.showToast({
-          title: "预约失败，请重试",
-          icon: "error"
-        });
-      }
-    };
-    const togglePage = async () => {
+      }).
+      catch(function () {
+        uni.hideLoading();
+        uni.showToast({
+          title: '预约失败，请重试',
+          icon: 'error' });
+
+      });
+    },
+    togglePage: function togglePage() {
+      var userInfo = this.getUser();
+      if (!userInfo || !userInfo.uid) return;
+      // 只有在“刚刚完成预约”时才跳转到预约成功页，避免每次进入座位页都被重定向
+      var justReserved = false;
       try {
-        const userInfo = getUser();
-        if (!(userInfo == null ? void 0 : userInfo.uid))
-          return;
-        const res = await utils_request.post("/user/getReservationByUid", { uid: userInfo.uid });
+        justReserved = !!uni.getStorageSync('justReserved');
+      } catch (e) {
+        justReserved = false;
+      }
+      if (!justReserved) {
+        return;
+      }
+      (0, _request.post)('/user/getReservationByUid', { uid: userInfo.uid }).
+      then(function (res) {
         if (res.rows && res.rows.length > 0) {
-          res.rows.forEach((item) => {
-            common_vendor.index.setStorageSync("reservation", JSON.stringify(item));
+          res.rows.forEach(function (item) {
+            uni.setStorageSync('reservation', JSON.stringify(item));
             if (item.state === 0 || item.state === 3) {
-              common_vendor.index.redirectTo({
-                url: "/pages/seat/signed"
-              });
+              uni.redirectTo({
+                url: '/pages/seat/signed' });
+
             }
             if (item.state === 1) {
-              common_vendor.index.redirectTo({
-                url: "/pages/seat/using"
-              });
+              uni.redirectTo({
+                url: '/pages/seat/using' });
+
             }
           });
+          // 用完标记就清理，避免下次再进入还跳成功页
+          try {
+            uni.removeStorageSync('justReserved');
+          } catch (e) {}
         }
-      } catch (error) {
-        common_vendor.index.__f__("error", "at pages/reservation/index.vue:392", "检查预约状态失败:", error);
-      }
-    };
-    const clickPop = () => {
-      var _a, _b;
-      if (!toggleArea.value || !seatRows.value[seatCurIndex.value])
-        return;
-      const area = (_b = (_a = toggleArea.value).getArea) == null ? void 0 : _b.call(_a);
-      const seat = seatRows.value[seatCurIndex.value];
+      }).
+      catch(function () {});
+    },
+    clickPop: function clickPop() {
+      var areaComp = this.$refs.toggleArea;
+      var seat = this.seatRows && this.seatRows[this.seatCurIndex];
+      if (!areaComp || !seat) return;
+      var area = areaComp.getArea && areaComp.getArea();
       if (area && seat) {
-        seatName.value = area.subName + seat.row + seat.column;
+        this.seatName = area.subName + seat.row + seat.column;
       }
-    };
-    const getSeatRows = async () => {
-      var _a, _b;
-      if (!toggleArea.value)
+    },
+    getSeatRows: function getSeatRows() {var _this3 = this;
+      var areaComp = this.$refs.toggleArea;
+      if (!areaComp) return;
+      var area = areaComp.getArea && areaComp.getArea();
+      if (!area || !area.aid) return;
+      // 保存当前选中区域，用于给 Area 组件提供 rows/columns
+      this.selectedArea = area;
+      (0, _request.post)('/public/getAreaSeats', { area: area.aid }).
+      then(function (res) {
+        _this3.seatRows = res.rows || [];
+      }).
+      catch(function () {
+        _this3.seatRows = [];
+      });
+    },
+    openSeatMap: function openSeatMap() {var _this4 = this;
+      if (this.navLock) return;
+      if (!this.canChooseSeat) {
+        uni.showToast({ title: '请先选择预约时间段', icon: 'none' });
         return;
-      const area = (_b = (_a = toggleArea.value).getArea) == null ? void 0 : _b.call(_a);
-      if (!(area == null ? void 0 : area.aid))
-        return;
-      try {
-        const res = await utils_request.post("/public/getAreaSeats", { area: area.aid });
-        seatRows.value = res.rows || [];
-      } catch (error) {
-        common_vendor.index.__f__("error", "at pages/reservation/index.vue:419", "获取座位失败:", error);
-        seatRows.value = [];
       }
-    };
-    const seatClick = (index) => {
-      var _a, _b;
-      if (!seatRows.value || !seatRows.value[index])
+      var areaComp = this.$refs.toggleArea;
+      if (!areaComp) return;
+      var area = areaComp.getArea && areaComp.getArea();
+      if (!area || !area.aid) {
+        uni.showToast({ title: '请先选择区域', icon: 'none' });
         return;
-      const seat = seatRows.value[index];
+      }
+      // 计算当前选择的时间段（毫秒时间戳），传给选座页让后端按时间段判断可用座位
+      var selectedDate = this.dateOptions[this.selectedDateIndex];
+      var startDate = new Date(selectedDate.date);
+      startDate.setHours(Math.floor(this.selectedStartTime / 60));
+      startDate.setMinutes(this.selectedStartTime % 60);
+      var endDate = new Date(selectedDate.date);
+      endDate.setHours(Math.floor(this.selectedEndTime / 60));
+      endDate.setMinutes(this.selectedEndTime % 60);
+      var start = startDate.getTime();
+      var end = endDate.getTime();
+      var events = {
+        selectSeat: function selectSeat(_ref) {var seat = _ref.seat,index = _ref.index,seatName = _ref.seatName;
+          console.log('[Reservation] receive selectSeat:', seatName, 'index:', index, seat);
+          _this4.seatCurIndex = index;
+          _this4.seatCurSid = seat && seat.sid ? seat.sid : null;
+          _this4.seatName = seatName;
+        } };
+
+      this.navLock = true;
+      uni.navigateTo({
+        url: "/pages/seatMap/index?aid=".concat(area.aid, "&rows=").concat(area.rows, "&columns=").concat(area.columns, "&subName=").concat(encodeURIComponent(
+        area.subName || ''), "&start=").concat(
+        start, "&end=").concat(end),
+        events: events,
+        complete: function complete() {
+          setTimeout(function () {
+            _this4.navLock = false;
+          }, 400);
+        } });
+
+    },
+    seatClick: function seatClick(index) {
+      if (!this.seatRows || !this.seatRows[index]) return;
+      var seat = this.seatRows[index];
       if (seat.type === 1 || seat.state === 1 || seat.state === 2) {
         seat.show = false;
         return;
       }
-      seatCurIndex.value = index;
-      const area = (_b = (_a = toggleArea.value) == null ? void 0 : _a.getArea) == null ? void 0 : _b.call(_a);
+      this.seatCurIndex = index;
+      this.seatCurSid = seat.sid;
+      var areaComp = this.$refs.toggleArea;
+      var area = areaComp && areaComp.getArea && areaComp.getArea();
       if (area) {
-        seatName.value = area.subName + seat.row + seat.column;
+        this.seatName = area.subName + seat.row + seat.column;
       }
-    };
-    return (_ctx, _cache) => {
-      return common_vendor.e({
-        a: common_vendor.t(score.value),
-        b: areaRows.value
-      }, areaRows.value ? {
-        c: common_vendor.sr(toggleArea, "08a93a45-0", {
-          "k": "toggleArea"
-        }),
-        d: common_vendor.o(getSeatRows),
-        e: common_vendor.p({
-          ["area-rows"]: areaRows.value
-        })
-      } : {}, {
-        f: seatRows.value
-      }, seatRows.value ? {
-        g: common_vendor.o(clickPop),
-        h: common_vendor.sr(room, "08a93a45-2", {
-          "k": "room"
-        }),
-        i: common_vendor.o(seatClick),
-        j: common_vendor.p({
-          ["seat-rows"]: seatRows.value
-        })
-      } : {}, {
-        k: common_vendor.t(seatName.value),
-        l: seatName.value === "请选择座位" ? 1 : "",
-        m: common_vendor.f(dateOptions.value, (date, index, i0) => {
-          return {
-            a: common_vendor.t(date.week),
-            b: common_vendor.t(date.day),
-            c: common_vendor.t(date.month),
-            d: index,
-            e: selectedDateIndex.value === index ? 1 : "",
-            f: common_vendor.o(($event) => selectDate(index), index)
-          };
-        }),
-        n: common_vendor.f(timeSlots.value, (time, index, i0) => {
-          return common_vendor.e({
-            a: common_vendor.t(time.label),
-            b: !isTimeAvailable(time.value)
-          }, !isTimeAvailable(time.value) ? {} : {}, {
-            c: index,
-            d: selectedTimeIndex.value === index ? 1 : "",
-            e: !isTimeAvailable(time.value) ? 1 : "",
-            f: common_vendor.o(($event) => selectTime(index), index)
-          });
-        }),
-        o: selectedStartTime.value && selectedEndTime.value
-      }, selectedStartTime.value && selectedEndTime.value ? {
-        p: common_vendor.t(formatTime(selectedStartTime.value)),
-        q: common_vendor.t(formatTime(selectedEndTime.value))
-      } : {}, {
-        r: !canReserve.value ? 1 : "",
-        s: common_vendor.o(submit)
-      });
-    };
-  }
-};
-const MiniProgramPage = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["__scopeId", "data-v-08a93a45"]]);
-wx.createPage(MiniProgramPage);
+    } },
+
+  onLoad: function onLoad() {var _this5 = this;
+    this.loadCache();
+    var user = uni.getStorageSync('userInfo');
+    if (!user || !user.uid) {
+      uni.showToast({ title: '请先登录', icon: 'none' });
+      setTimeout(function () {
+        uni.navigateTo({ url: '/pages/login/index' });
+      }, 400);
+      return;
+    }
+    (0, _request.get)('/public/getArea').then(function (res) {
+      _this5.areaRows = res.rows || [];
+      uni.setStorageSync('areaRowsCache', _this5.areaRows);
+      setTimeout(function () {
+        _this5.getSeatRows();
+      }, 100);
+    }).finally(function () {
+      _this5.loading = false;
+    });
+    this.loadRemainingQuota();
+    this.togglePage();
+  },
+  onShow: function onShow() {
+    this.loadCache();
+    this.loadRemainingQuota();
+    this.togglePage();
+    // 从选座页带回选中的座位（本地存储），优先覆盖展示
+    try {
+      var selected = uni.getStorageSync('selectedSeatFromMap');
+      if (selected && selected.seatName) {
+        console.log('[Reservation] apply selectedSeatFromMap:', selected);
+        this.seatName = selected.seatName;
+        if (typeof selected.index === 'number') {
+          this.seatCurIndex = selected.index;
+        }
+        if (selected.seat && selected.seat.sid) {
+          this.seatCurSid = selected.seat.sid;
+        }
+        // 用完即删，避免下次误用
+        uni.removeStorageSync('selectedSeatFromMap');
+      }
+    } catch (e) {}
+  } };exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
+
+/***/ }),
+
+/***/ 31:
+/*!********************************************************************************************************************!*\
+  !*** D:/workspace/BM_wechat/pages/reservation/index.vue?vue&type=style&index=0&id=f5e463b4&lang=scss&scoped=true& ***!
+  \********************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--8-oneOf-1-0!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/css-loader/dist/cjs.js??ref--8-oneOf-1-1!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-2!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--8-oneOf-1-3!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/sass-loader/dist/cjs.js??ref--8-oneOf-1-4!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-5!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./index.vue?vue&type=style&index=0&id=f5e463b4&lang=scss&scoped=true& */ 32);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_index_vue_vue_type_style_index_0_id_f5e463b4_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 32:
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--8-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--8-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-2!./node_modules/postcss-loader/src??ref--8-oneOf-1-3!./node_modules/sass-loader/dist/cjs.js??ref--8-oneOf-1-4!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-5!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/workspace/BM_wechat/pages/reservation/index.vue?vue&type=style&index=0&id=f5e463b4&lang=scss&scoped=true& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ })
+
+},[[25,"common/runtime","common/vendor"]]]);
 //# sourceMappingURL=../../../.sourcemap/mp-weixin/pages/reservation/index.js.map

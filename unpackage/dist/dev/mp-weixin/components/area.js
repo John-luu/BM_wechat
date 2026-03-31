@@ -1,218 +1,419 @@
+(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["components/area"],{
+
+/***/ 105:
+/*!**************************************************!*\
+  !*** D:/workspace/BM_wechat/components/area.vue ***!
+  \**************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
 "use strict";
-const common_vendor = require("../common/vendor.js");
-if (!Array) {
-  const _component_SeatComponent = common_vendor.resolveComponent("SeatComponent");
-  _component_SeatComponent();
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./area.vue?vue&type=template&id=1d11ffc8&scoped=true& */ 106);
+/* harmony import */ var _area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./area.vue?vue&type=script&lang=js& */ 108);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./area.vue?vue&type=style&index=0&id=1d11ffc8&lang=scss&scoped=true& */ 110);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 10);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "1d11ffc8",
+  null,
+  false,
+  _area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "components/area.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 106:
+/*!*********************************************************************************************!*\
+  !*** D:/workspace/BM_wechat/components/area.vue?vue&type=template&id=1d11ffc8&scoped=true& ***!
+  \*********************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./area.vue?vue&type=template&id=1d11ffc8&scoped=true& */ 107);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_template_id_1d11ffc8_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 107:
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/workspace/BM_wechat/components/area.vue?vue&type=template&id=1d11ffc8&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
 }
-if (!Math) {
-  uniPopup();
-}
-const uniPopup = () => "../node-modules/@dcloudio/uni-ui/lib/uni-popup/uni-popup.js";
-const _sfc_main = /* @__PURE__ */ common_vendor.defineComponent({
-  __name: "area",
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 108:
+/*!***************************************************************************!*\
+  !*** D:/workspace/BM_wechat/components/area.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/babel-loader/lib!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--12-1!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./area.vue?vue&type=script&lang=js& */ 109);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 109:
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--12-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/workspace/BM_wechat/components/area.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var uniPopup = function uniPopup() {__webpack_require__.e(/*! require.ensure | node-modules/@dcloudio/uni-ui/lib/uni-popup/uni-popup */ "node-modules/@dcloudio/uni-ui/lib/uni-popup/uni-popup").then((function () {return resolve(__webpack_require__(/*! @dcloudio/uni-ui/lib/uni-popup/uni-popup.vue */ 126));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var SeatComponent = function SeatComponent() {__webpack_require__.e(/*! require.ensure | components/seat */ "components/seat").then((function () {return resolve(__webpack_require__(/*! @/components/seat.vue */ 133));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default2 =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+  components: { uniPopup: uniPopup, SeatComponent: SeatComponent },
   props: {
     manageMode: { type: Boolean, default: false },
     batchMode: { type: Boolean, default: false },
-    seatRows: { default: () => [] },
-    rows: { default: 0 },
-    columns: { default: 0 },
-    batchSelected: { default: () => [] }
+    seatRows: { type: Array, default: function _default() {return [];} },
+    rows: { type: Number, default: 0 },
+    columns: { type: Number, default: 0 },
+    batchSelected: { type: Array, default: function _default() {return [];} } },
+
+  data: function data() {
+    return {
+      blankRows: [],
+      lastBlankIndex: -1,
+      currentSeatIndex: -1,
+      currentBlankIndex: -1 };
+
   },
-  emits: ["seatClick", "blankClick"],
-  setup(__props, { expose: __expose, emit: __emit }) {
-    common_vendor.useCssVars((_ctx) => ({
-      "6aab5b7f": props.rows,
-      "20f69477": props.columns
-    }));
-    const props = __props;
-    const emit = __emit;
-    const blankRows = common_vendor.reactive([]);
-    const lastBlankIndex = common_vendor.ref(-1);
-    const currentSeatIndex = common_vendor.ref(-1);
-    const currentBlankIndex = common_vendor.ref(-1);
-    const seatPopup = common_vendor.ref(null);
-    const blankPopup = common_vendor.ref(null);
-    const calcRowColumn = (index) => {
-      const realIndex = index + 1;
-      const column = realIndex % props.columns === 0 ? props.columns : realIndex % props.columns;
-      const row = realIndex % props.columns === 0 ? Math.trunc(realIndex / props.columns) : Math.trunc(realIndex / props.columns) + 1;
-      return { realIndex, row, column };
-    };
-    const isSelectedInBatch = (index) => {
-      var _a;
-      if (!props.batchMode || !((_a = props.batchSelected) == null ? void 0 : _a.length))
-        return false;
-      const { row, column } = calcRowColumn(index);
-      return props.batchSelected.some((item) => item.row === row && item.column === column);
-    };
-    const getBatchSeatClass = (index) => {
-      if (!props.batchMode)
-        return "";
-      return isSelectedInBatch(index) ? "batch-selected" : "";
-    };
-    const closeLastPop = () => {
-      blankRows.forEach((i) => i.show = false);
-      props.seatRows.forEach((i) => i.show = false);
-      currentSeatIndex.value = -1;
-      currentBlankIndex.value = -1;
-    };
-    __expose({
-      closeLastPop
-    });
-    const seatClick = (index) => {
-      if (props.batchMode) {
-        emit("seatClick", index);
+  computed: {
+    blankCount: function blankCount() {
+      return (this.blankRows || []).length;
+    },
+    seatCount: function seatCount() {
+      return (this.seatRows || []).length;
+    },
+    // mp-weixin 对 style 绑定对象兼容性不稳定，这里统一输出 style 字符串，避免 left/top 失效导致堆叠
+    wrapperStyleStr: function wrapperStyleStr() {
+      var cell = 80;
+      var padding = 16; // room 左右各 8rpx
+      var w = this.columns * cell + padding;
+      var h = this.rows * cell + padding;
+      return "width:".concat(w, "rpx;height:").concat(h, "rpx;");
+    },
+    containerStyleStr: function containerStyleStr() {
+      var cell = 80;
+      var w = this.columns * cell;
+      var h = this.rows * cell;
+      return "width:".concat(w, "rpx;height:").concat(h, "rpx;");
+    },
+    blankStylesStr: function blankStylesStr() {
+      var styles = [];
+      var cell = 80;
+      var total = this.rows * this.columns;
+      for (var i = 0; i < total; i++) {
+        var realIndex = i + 1;
+        var column = realIndex % this.columns === 0 ? this.columns : realIndex % this.columns;
+        var row = realIndex % this.columns === 0 ? Math.trunc(realIndex / this.columns) : Math.trunc(realIndex / this.columns) + 1;
+        styles.push("left:".concat((column - 1) * cell, "rpx;top:").concat((row - 1) * cell, "rpx;"));
+      }
+      return styles;
+    },
+    seatStylesStr: function seatStylesStr() {
+      var cell = 80;
+      return (this.seatRows || []).map(function (item) {return "left:".concat((item.column - 1) * cell, "rpx;top:").concat((item.row - 1) * cell, "rpx;");});
+    },
+    batchSelectedFlags: function batchSelectedFlags() {var _this = this;
+      var total = this.rows * this.columns;
+      var flags = new Array(total).fill(false);
+      if (!this.batchMode || !this.batchSelected || !this.batchSelected.length) return flags;
+      this.batchSelected.forEach(function (pos) {
+        var row = pos.row;
+        var column = pos.column;
+        if (row >= 1 && row <= _this.rows && column >= 1 && column <= _this.columns) {
+          var index = (row - 1) * _this.columns + (column - 1);
+          flags[index] = true;
+        }
+      });
+      return flags;
+    },
+    batchSeatClasses: function batchSeatClasses() {
+      return this.batchSelectedFlags.map(function (flag) {return flag ? 'batch-selected' : '';});
+    } },
+
+  methods: {
+    calcRowColumn: function calcRowColumn(index) {
+      var realIndex = index + 1;
+      var column = realIndex % this.columns === 0 ? this.columns : realIndex % this.columns;
+      var row = realIndex % this.columns === 0 ? Math.trunc(realIndex / this.columns) : Math.trunc(realIndex / this.columns) + 1;
+      return { realIndex: realIndex, row: row, column: column };
+    },
+    isSelectedInBatch: function isSelectedInBatch(index) {
+      if (!this.batchMode || !this.batchSelected || !this.batchSelected.length) return false;var _this$calcRowColumn =
+      this.calcRowColumn(index),row = _this$calcRowColumn.row,column = _this$calcRowColumn.column;
+      return this.batchSelected.some(function (item) {return item.row === row && item.column === column;});
+    },
+    getBatchSeatClass: function getBatchSeatClass(index) {
+      if (!this.batchMode) return '';
+      return this.isSelectedInBatch(index) ? 'batch-selected' : '';
+    },
+    closeLastPop: function closeLastPop() {
+      this.blankRows.forEach(function (i) {return i.show = false;});
+      this.seatRows.forEach(function (i) {return i.show = false;});
+      this.currentSeatIndex = -1;
+      this.currentBlankIndex = -1;
+    },
+    seatClick: function seatClick(index) {var _this2 = this;
+      if (this.batchMode) {
+        this.$emit('seatClick', index);
         return;
       }
-      closeLastPop();
-      const seat = props.seatRows[index];
-      if (!seat)
-        return;
+      this.closeLastPop();
+      var seat = this.seatRows[index];
+      if (!seat) return;
       seat.show = true;
-      currentSeatIndex.value = index;
-      common_vendor.nextTick$1(() => {
-        if (seatPopup.value && seatPopup.value[index]) {
-          seatPopup.value[index].open();
+      this.currentSeatIndex = index;
+      this.$nextTick(function () {
+        if (_this2.$refs.seatPopup && _this2.$refs.seatPopup[index]) {
+          _this2.$refs.seatPopup[index].open();
         }
       });
-      emit("seatClick", index);
-    };
-    const blankClick = (index) => {
-      if (!props.manageMode)
-        return;
-      lastBlankIndex.value = index;
-      const { realIndex, row, column } = calcRowColumn(index);
-      if (props.batchMode) {
-        emit("blankClick", realIndex, row, column);
+      this.$emit('seatClick', index);
+    },
+    blankClick: function blankClick(index) {var _this3 = this;
+      if (!this.manageMode) return;
+      this.lastBlankIndex = index;var _this$calcRowColumn2 =
+      this.calcRowColumn(index),realIndex = _this$calcRowColumn2.realIndex,row = _this$calcRowColumn2.row,column = _this$calcRowColumn2.column;
+      if (this.batchMode) {
+        this.$emit('blankClick', realIndex, row, column);
         return;
       }
-      closeLastPop();
-      const blank = blankRows[index];
-      if (!blank)
-        return;
+      this.closeLastPop();
+      var blank = this.blankRows[index];
+      if (!blank) return;
       blank.show = true;
-      currentBlankIndex.value = index;
-      common_vendor.nextTick$1(() => {
-        if (blankPopup.value && blankPopup.value[index]) {
-          blankPopup.value[index].open();
+      this.currentBlankIndex = index;
+      this.$nextTick(function () {
+        if (_this3.$refs.blankPopup && _this3.$refs.blankPopup[index]) {
+          _this3.$refs.blankPopup[index].open();
         }
       });
-      emit("blankClick", realIndex, row, column);
-    };
-    const closeSeatPop = (index) => {
-      if (currentSeatIndex.value === index && props.seatRows[index]) {
-        props.seatRows[index].show = false;
-        currentSeatIndex.value = -1;
+      this.$emit('blankClick', realIndex, row, column);
+    },
+    closeSeatPop: function closeSeatPop(index) {
+      if (this.currentSeatIndex === index && this.seatRows[index]) {
+        this.seatRows[index].show = false;
+        this.currentSeatIndex = -1;
       }
-    };
-    const closeBlankPop = (index) => {
-      if (currentBlankIndex.value === index && blankRows[index]) {
-        blankRows[index].show = false;
-        currentBlankIndex.value = -1;
+    },
+    closeBlankPop: function closeBlankPop(index) {
+      if (this.currentBlankIndex === index && this.blankRows[index]) {
+        this.blankRows[index].show = false;
+        this.currentBlankIndex = -1;
       }
-    };
-    const initBlankRows = () => {
-      blankRows.length = 0;
-      const total = props.rows * props.columns;
-      for (let i = 0; i < total; i++) {
-        blankRows.push({ show: false });
+    },
+    initBlankRows: function initBlankRows() {
+      this.blankRows.length = 0;
+      var total = this.rows * this.columns;
+      for (var i = 0; i < total; i++) {
+        this.blankRows.push({ show: false });
       }
-    };
-    common_vendor.onMounted(() => {
-      initBlankRows();
-    });
-    common_vendor.onUnmounted(() => {
-      closeLastPop();
-    });
-    common_vendor.watch(
-      () => [props.rows, props.columns],
-      () => initBlankRows(),
-      { immediate: true }
-    );
-    common_vendor.watch(
-      () => props.seatRows,
-      () => {
-        lastBlankIndex.value = -1;
-        currentSeatIndex.value = -1;
-        currentBlankIndex.value = -1;
-      }
-    );
-    common_vendor.watch(
-      () => props.batchSelected,
-      () => {
+    },
+    closeOnOutside: function closeOnOutside() {
+      this.closeLastPop();
+    } },
+
+  watch: {
+    rows: {
+      handler: function handler() {
+        this.initBlankRows();
       },
-      { deep: true }
-    );
-    const gridStyle = common_vendor.computed(() => ({
-      gridTemplateRows: `repeat(${props.rows}, 80rpx)`,
-      gridTemplateColumns: `repeat(${props.columns}, 80rpx)`
-    }));
-    return (_ctx, _cache) => {
-      return {
-        a: common_vendor.f(blankRows, (item, index, i0) => {
-          return common_vendor.e({
-            a: !item.show
-          }, !item.show ? common_vendor.e({
-            b: isSelectedInBatch(index)
-          }, isSelectedInBatch(index) ? {} : {}, {
-            c: common_vendor.n(getBatchSeatClass(index))
-          }) : common_vendor.e({
-            d: isSelectedInBatch(index)
-          }, isSelectedInBatch(index) ? {} : {}, {
-            e: common_vendor.n(index === lastBlankIndex.value ? "seat-select" : ""),
-            f: common_vendor.n(getBatchSeatClass(index)),
-            g: common_vendor.sr(blankPopup, "0fc47d64-0-" + i0, {
-              "k": "blankPopup",
-              "f": 1
-            }),
-            h: common_vendor.o(($event) => closeBlankPop(index), index),
-            i: "0fc47d64-0-" + i0,
-            j: common_vendor.p({
-              type: "bottom",
-              ["mask-click"]: true
-            })
-          }), {
-            k: index,
-            l: common_vendor.o(($event) => blankClick(index), index)
-          });
-        }),
-        b: common_vendor.s(gridStyle.value),
-        c: common_vendor.f(_ctx.seatRows, (item, index, i0) => {
-          return common_vendor.e({
-            a: !item.show
-          }, !item.show ? {
-            b: "0fc47d64-1-" + i0,
-            c: common_vendor.p({
-              item
-            })
-          } : {
-            d: "0fc47d64-2-" + i0,
-            e: common_vendor.p({
-              item
-            }),
-            f: common_vendor.sr(seatPopup, "0fc47d64-3-" + i0, {
-              "k": "seatPopup",
-              "f": 1
-            }),
-            g: common_vendor.o(($event) => closeSeatPop(index), index),
-            h: "0fc47d64-3-" + i0,
-            i: common_vendor.p({
-              type: "bottom",
-              ["mask-click"]: true
-            })
-          }, {
-            j: index,
-            k: item.row,
-            l: item.column,
-            m: common_vendor.o(($event) => seatClick(index), index)
-          });
-        }),
-        d: common_vendor.s(gridStyle.value),
-        e: common_vendor.s(_ctx.__cssVars())
-      };
-    };
-  }
-});
-const Component = /* @__PURE__ */ common_vendor._export_sfc(_sfc_main, [["__scopeId", "data-v-0fc47d64"]]);
-wx.createComponent(Component);
+      immediate: true },
+
+    columns: {
+      handler: function handler() {
+        this.initBlankRows();
+      },
+      immediate: true },
+
+    seatRows: function seatRows() {
+      this.lastBlankIndex = -1;
+      this.currentSeatIndex = -1;
+      this.currentBlankIndex = -1;
+    },
+    batchSelected: {
+      handler: function handler() {},
+      deep: true } },
+
+
+  mounted: function mounted() {
+    this.initBlankRows();
+    var first = (this.seatRows || [])[0];
+    console.log(
+    '[Area] mounted rows:',
+    this.rows,
+    'columns:',
+    this.columns,
+    'blankRows:',
+    this.blankRows.length,
+    'seatRows:',
+    (this.seatRows || []).length,
+    'wrapper:',
+    this.wrapperStyleStr,
+    'firstSeat:',
+    first ? "".concat(first.row, ",").concat(first.column, ",type=").concat(first.type, ",state=").concat(first.state) : 'none');
+
+  },
+  beforeDestroy: function beforeDestroy() {
+    this.closeLastPop();
+  } };exports.default = _default2;
+
+/***/ }),
+
+/***/ 110:
+/*!************************************************************************************************************!*\
+  !*** D:/workspace/BM_wechat/components/area.vue?vue&type=style&index=0&id=1d11ffc8&lang=scss&scoped=true& ***!
+  \************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--8-oneOf-1-0!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/css-loader/dist/cjs.js??ref--8-oneOf-1-1!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-2!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--8-oneOf-1-3!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/sass-loader/dist/cjs.js??ref--8-oneOf-1-4!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-5!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../LenovoQMDownload/SoftMgr/HBuilder X/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./area.vue?vue&type=style&index=0&id=1d11ffc8&lang=scss&scoped=true& */ 111);
+/* harmony import */ var _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_LenovoQMDownload_SoftMgr_HBuilder_X_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_area_vue_vue_type_style_index_0_id_1d11ffc8_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 111:
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--8-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--8-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-2!./node_modules/postcss-loader/src??ref--8-oneOf-1-3!./node_modules/sass-loader/dist/cjs.js??ref--8-oneOf-1-4!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-5!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/workspace/BM_wechat/components/area.vue?vue&type=style&index=0&id=1d11ffc8&lang=scss&scoped=true& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ })
+
+}]);
 //# sourceMappingURL=../../.sourcemap/mp-weixin/components/area.js.map
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/area-create-component',
+    {
+        'components/area-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('1')['createComponent'](__webpack_require__(105))
+        })
+    },
+    [['components/area-create-component']]
+]);

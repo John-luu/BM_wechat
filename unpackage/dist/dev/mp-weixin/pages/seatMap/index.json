@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "选择座位",
+  "usingComponents": {
+    "area": "/components/area"
+  }
+}

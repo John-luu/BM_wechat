@@ -1,12 +1,12 @@
 <template>
 	<view class="area-select-container">
 		<!-- 区域选择卡片 -->
-		<view class="select-card" v-if="areaRows?.length">
+		<view class="select-card" v-if="areaRows && areaRows.length">
 			<!-- 当前选择显示 -->
 			<view class="selected-display" @tap="toggleDropdown">
 				<view class="selected-content">
 					<view class="selected-area">
-						<view class="area-name">{{ selectedArea?.areaName || '请选择区域' }}</view>
+						<view class="area-name">{{ selectedArea ? selectedArea.areaName : '请选择区域' }}</view>
 						<view class="area-subname" v-if="selectedArea">{{ selectedArea.subName }} · {{ selectedArea.rows }}×{{ selectedArea.columns }}</view>
 					</view>
 					<view class="dropdown-icon" :class="{ open: showDropdown }">▼</view>
@@ -32,58 +32,52 @@
 	</view>
 </template>
 
-<script setup>
-import { ref, reactive, computed, watch, nextTick } from 'vue';
-import { onShow } from '@dcloudio/uni-app';
-import { get, post } from '@/utils/request';
-
-const props = defineProps({
-	areaRows: {
-		type: Array,
-		default: () => []
-	}
-});
-
-const emit = defineEmits(['changeArea']);
-
-// 状态
-const selectedAreaId = ref(null);
-const showDropdown = ref(false);
-
-// 计算属性
-const selectedArea = computed(() => {
-	return props.areaRows.find((item) => item.aid === selectedAreaId.value);
-});
-
-const previewGridStyle = computed(() => ({
-	gridTemplateColumns: `repeat(${Math.min(form.columns, 8)}, 1fr)`,
-	gridTemplateRows: `repeat(${Math.min(form.rows, 8)}, 1fr)`
-}));
-
-// 方法
-const toggleDropdown = () => {
-	showDropdown.value = !showDropdown.value;
-};
-
-const selectArea = (area) => {
-	selectedAreaId.value = area.aid;
-	showDropdown.value = false;
-	emit('changeArea', area);
-};
-
-// 监听
-watch(
-	() => props.areaRows,
-	(newRows) => {
-		if (newRows && newRows.length > 0) {
-			selectedAreaId.value = newRows[0].aid;
-			emit('changeArea', newRows[0]);
-		} else {
-			selectedAreaId.value = null;
-		}
-	},
-	{ immediate: true }
-);
+<script>
+export default {
+  props: {
+    areaRows: {
+      type: Array,
+      default: () => []
+    }
+  },
+  data() {
+    return {
+      selectedAreaId: null,
+      showDropdown: false
+    }
+  },
+  computed: {
+    selectedArea() {
+      return (this.areaRows || []).find((item) => item.aid === this.selectedAreaId)
+    }
+  },
+  methods: {
+    toggleDropdown() {
+      this.showDropdown = !this.showDropdown
+    },
+    selectArea(area) {
+      this.selectedAreaId = area.aid
+      this.showDropdown = false
+      this.$emit('change-area', area)
+    },
+    getArea() {
+      return this.selectedArea || null
+    }
+  },
+  watch: {
+    areaRows: {
+      handler(newRows) {
+        if (newRows && newRows.length > 0) {
+          this.selectedAreaId = newRows[0].aid
+          this.$emit('change-area', newRows[0])
+        } else {
+          this.selectedAreaId = null
+        }
+      },
+      immediate: true
+    }
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -93,10 +87,10 @@ watch(
 
 // 选择卡片
 .select-card {
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	background: linear-gradient(135deg, #2b7de9 0%, #33b6b4 100%);
 	border-radius: 24rpx;
 	padding: 32rpx;
-	box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.3);
+	box-shadow: 0 8rpx 28rpx rgba(43, 125, 233, 0.24);
 	position: relative;
 	z-index: 10;
 }
@@ -159,8 +153,8 @@ watch(
 	}
 
 	&.selected {
-		background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-		border-left: 6rpx solid #667eea;
+		background: linear-gradient(135deg, rgba(43, 125, 233, 0.1) 0%, rgba(51, 182, 180, 0.1) 100%);
+		border-left: 6rpx solid #2b7de9;
 	}
 }
 
@@ -181,8 +175,8 @@ watch(
 
 	.option-dimensions {
 		font-size: 22rpx;
-		color: #667eea;
-		background: rgba(102, 126, 234, 0.1);
+		color: #2b7de9;
+		background: rgba(43, 125, 233, 0.12);
 		padding: 4rpx 12rpx;
 		border-radius: 20rpx;
 		margin-left: 16rpx;
@@ -277,10 +271,10 @@ watch(
 .empty-btn {
 	display: flex;
 	align-items: center;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	background: linear-gradient(135deg, #2b7de9 0%, #33b6b4 100%);
 	padding: 20rpx 48rpx;
 	border-radius: 40rpx;
-	box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.3);
+	box-shadow: 0 4rpx 16rpx rgba(43, 125, 233, 0.24);
 
 	&:active {
 		opacity: 0.9;

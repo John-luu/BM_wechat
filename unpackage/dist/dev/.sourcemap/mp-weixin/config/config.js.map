@@ -1,1 +1,0 @@
-{"version":3,"file":"config.js","sources":["config/config.js"],"sourcesContent":["// config/config.js\r\nexport default {\r\n\t// 开发环境\r\n\tdev: {\r\n\t\tbaseUrl: 'http://localhost:9003', // 你的后端地址\r\n\r\n\t},\r\n\r\n}"],"names":[],"mappings":";AACA,MAAe,SAAA;AAAA;AAAA,EAEd,KAAK;AAAA,IACJ,SAAS;AAAA;AAAA,EAET;AAEF;;"}

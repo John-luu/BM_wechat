@@ -34,8 +34,8 @@
 	</view>
 </template>
 
-<script setup>
-// 不需要导入 Element Plus 图标
+<script>
+export default {}
 </script>
 
 <style lang="scss" scoped>

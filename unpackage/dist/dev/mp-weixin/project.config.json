@@ -4,12 +4,7 @@
     "ignore": []
   },
   "setting": {
-    "urlCheck": false,
-    "es6": true,
-    "postcss": false,
-    "minified": false,
-    "newFeature": true,
-    "bigPackageSizeSupport": true
+    "urlCheck": false
   },
   "compileType": "miniprogram",
   "libVersion": "",
