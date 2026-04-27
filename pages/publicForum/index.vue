@@ -1,7 +1,5 @@
 <template>
 	<view class="publish-container">
-		<image class="page-bg" src="/static/hs-campus.jpg" mode="aspectFill" />
-		<view class="page-bg-mask"></view>
 		<view class="page-content">
 
 		<!-- 发布表单 -->
@@ -33,7 +31,8 @@
 					maxlength="500"
 					:auto-height="true"
 					:show-confirm-bar="false"
-					:adjust-position="true"
+					:adjust-position="false"
+					:cursor-spacing="24"
 				/>
 				<view class="word-count">{{ contentStr.length }}/500</view>
 			</view>
@@ -157,28 +156,15 @@ export default {
 	min-height: 100vh;
 	position: relative;
 	padding-bottom: 100rpx;
+	background-image: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62)), url('/static/hs-campus.jpg');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 }
 
 .page-content {
 	position: relative;
 	z-index: 2;
-}
-
-.page-bg {
-	position: fixed;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	z-index: 0;
-	pointer-events: none;
-}
-
-.page-bg-mask {
-	position: fixed;
-	inset: 0;
-	background: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62));
-	z-index: 1;
-	pointer-events: none;
 }
 
 // 自定义导航栏

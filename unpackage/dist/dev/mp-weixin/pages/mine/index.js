@@ -347,8 +347,31 @@ var _request = __webpack_require__(/*! @/utils/request */ 21); //
 //
 //
 var _default = { data: function data() {return { user: {}, rows: [], score: 100 };}, computed: { getUserInitial: function getUserInitial() {var name = this.user.username || '';return name.charAt(0).toUpperCase() || 'U';}, getScoreClass: function getScoreClass() {if (this.score >= 80) return 'score-high';if (this.score >= 60) return 'score-medium';return 'score-low';}, // 最新的预约记录（卡片内只展示前 3 条）
-    latestRows: function latestRows() {if (!this.rows || !this.rows.length) return [];return this.rows.slice(0, 3);} }, methods: { getUser: function getUser() {try {var userInfo = uni.getStorageSync('userInfo');return userInfo || {};} catch (e) {return {};}}, getTime: function getTime(timestamp) {if (!timestamp) return '';var date = new Date(timestamp);var hours = date.getHours().toString().padStart(2, '0');var minutes = date.getMinutes() === 0 ? '00' : '30';return "".concat(hours, ":").concat(minutes);}, fetchScore: function fetchScore() {var _this = this;(0, _request.post)('/user/getScore', { uid: this.user.uid }).then(function (res) {if (res.score !== undefined) {_this.score = res.score;}}).catch(function (error) {console.error('获取信用分失败:', error);});}, fetchReservations: function fetchReservations() {var _this2 = this;if (!this.user || !this.user.uid) return;(0, _request.post)('/user/getReservationByUid', { uid: this.user.uid }).then(function (res) {var list = res.rows || []; // 按开始时间倒序，最新的排前面
-        list.sort(function (a, b) {return (b.startTime || 0) - (a.startTime || 0);});_this2.rows = list;}).catch(function () {_this2.rows = [];});}, goReservationRecord: function goReservationRecord() {uni.navigateTo({ url: '/pages/reservationRecord/index' });}, goAccountCenter: function goAccountCenter() {uni.navigateTo({ url: '/pages/account/index' });}, goScoreLogs: function goScoreLogs() {uni.navigateTo({ url: '/pages/scoreRecord/index' });}, scanToSign: function scanToSign() {var _this3 = this;if (!this.user || !this.user.uid) {uni.showToast({ title: '请先登录', icon: 'none' });return;}uni.scanCode({ onlyFromCamera: true, scanType: ['qrCode'], success: function success(scanRes) {var qrPayload = String(scanRes.result || '').trim();if (!qrPayload) {uni.showToast({ title: '二维码内容为空', icon: 'none' });return;}uni.showLoading({ title: '签到校验中...', mask: true });(0, _request.post)('/user/scanSignIn', { uid: _this3.user.uid,
+    latestRows: function latestRows() {if (!this.rows || !this.rows.length) return [];return this.rows.slice(0, 3);} }, methods: { toMillis: function toMillis(value) {if (!value) return 0;if (typeof value === 'number') return value;if (value instanceof Date) return value.getTime();var raw = String(value).trim();if (!raw) return 0;if (/^\d+$/.test(raw)) return Number(raw);var normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');var t = new Date(normalized).getTime();if (!Number.isNaN(t)) return t;var fallback = new Date(raw.replace(/-/g, '/')).getTime();return Number.isNaN(fallback) ? 0 : fallback;}, getUser: function getUser() {try {var userInfo = uni.getStorageSync('userInfo');return userInfo || {};} catch (e) {return {};}}, getTime: function getTime(timestamp) {if (!timestamp) return '';var ms = this.toMillis(timestamp);if (!ms) return '';var date = new Date(ms);var hours = date.getHours().toString().padStart(2, '0');var minutes = date.getMinutes() === 0 ? '00' : '30';return "".concat(hours, ":").concat(minutes);}, fetchScore: function fetchScore() {var _this = this;(0, _request.post)('/user/getScore', { uid: this.user.uid }).then(function (res) {if (!res || Number(res.code) !== 200) {throw new Error(res && (res.msg || res.message) || '获取信用分失败');}var payload = res.data || res;if (payload && payload.score !== undefined && payload.score !== null) {_this.score = Number(payload.score);}}).catch(function (error) {console.error('获取信用分失败:', error);});}, fetchReservations: function fetchReservations() {var _this2 = this;if (!this.user || !this.user.uid) return;(0, _request.post)('/user/getReservationByUid', { uid: this.user.uid }).then(function (res) {if (!res || Number(res.code) !== 200) {throw new Error(res && (res.msg || res.message) || '获取预约记录失败');}var list = res.rows || []; // 按开始时间倒序，最新的排前面
+        list.sort(function (a, b) {return _this2.toMillis(b.startTime) - _this2.toMillis(a.startTime);});_this2.rows = list;}).catch(function (error) {console.error('获取预约记录失败:', error);_this2.rows = [];});}, goReservationRecord: function goReservationRecord() {uni.navigateTo({ url: '/pages/reservationRecord/index' });}, goAccountCenter: function goAccountCenter() {uni.navigateTo({ url: '/pages/account/index' });},
+    goScoreLogs: function goScoreLogs() {
+      uni.navigateTo({
+        url: '/pages/scoreRecord/index' });
+
+    },
+    scanToSign: function scanToSign() {var _this3 = this;
+      if (!this.user || !this.user.uid) {
+        uni.showToast({ title: '请先登录', icon: 'none' });
+        return;
+      }
+
+      uni.scanCode({
+        onlyFromCamera: true,
+        scanType: ['qrCode'],
+        success: function success(scanRes) {
+          var qrPayload = String(scanRes.result || '').trim();
+          if (!qrPayload) {
+            uni.showToast({ title: '二维码内容为空', icon: 'none' });
+            return;
+          }
+          uni.showLoading({ title: '签到校验中...', mask: true });
+          (0, _request.post)('/user/scanSignIn', {
+            uid: _this3.user.uid,
             qrPayload: qrPayload }).
 
           then(function (res) {

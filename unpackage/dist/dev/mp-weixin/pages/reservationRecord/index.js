@@ -99,13 +99,27 @@ var render = function() {
   var _c = _vm._self._c || _h
   var l0 = _vm.__map(_vm.rows, function(item, __i0__) {
     var m0 = _vm.getSeatLabel(item)
-    var m1 = _vm.getDate(item.startTime)
-    var m2 = _vm.getTimeRange(item.startTime, item.endTime)
+    var m1 = _vm.getStateText(item.state)
+    var m2 = _vm.getDate(item.startTime)
+    var m3 = _vm.getTimeRange(item.startTime, item.endTime)
+    var m4 = Number(item.state)
+    var m5 = _vm.canCancel(item)
+    var m6 = _vm.canCancel(item)
+    var m7 = Number(item.state)
+    var m8 = _vm.canCancel(item)
+    var m9 = _vm.getCancelTip(item)
     return {
       $orig: _vm.__get_orig(item),
       m0: m0,
       m1: m1,
-      m2: m2
+      m2: m2,
+      m3: m3,
+      m4: m4,
+      m5: m5,
+      m6: m6,
+      m7: m7,
+      m8: m8,
+      m9: m9
     }
   })
 
@@ -186,6 +200,18 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 var _request = __webpack_require__(/*! @/utils/request */ 21); //
 //
 //
@@ -221,7 +247,95 @@ var _request = __webpack_require__(/*! @/utils/request */ 21); //
 //
 //
 //
-var _default = { data: function data() {return { rows: [] };}, methods: { getSeatLabel: function getSeatLabel(item) {var area = [item.areaName, item.subName].filter(Boolean).join('');var pos = item.row && item.column ? "".concat(item.row, "\u6392").concat(item.column, "\u5217") : '';return "".concat(area, " ").concat(pos);}, getDate: function getDate(timestamp) {if (!timestamp) return '';var d = new Date(timestamp);var y = d.getFullYear();var m = (d.getMonth() + 1).toString().padStart(2, '0');var day = d.getDate().toString().padStart(2, '0');return "".concat(y, "-").concat(m, "-").concat(day);}, getTimeRange: function getTimeRange(start, end) {if (!start || !end) return '';var fmt = function fmt(t) {var d = new Date(t);var h = d.getHours().toString().padStart(2, '0');var m = d.getMinutes().toString().padStart(2, '0');return "".concat(h, ":").concat(m);};return "".concat(fmt(start), " - ").concat(fmt(end));}, fetchReservations: function fetchReservations() {var _this = this;var userInfo = null;try {userInfo = uni.getStorageSync('userInfo');} catch (e) {
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+var _default = { data: function data() {return { rows: [] };}, methods: { toMillis: function toMillis(value) {if (!value) return 0;if (typeof value === 'number') return value;if (value instanceof Date) return value.getTime();var raw = String(value).trim();if (!raw) return 0;if (/^\d+$/.test(raw)) return Number(raw);var normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');var t = new Date(normalized).getTime();if (!Number.isNaN(t)) return t;var fallback = new Date(raw.replace(/-/g, '/')).getTime();return Number.isNaN(fallback) ? 0 : fallback;}, getStateText: function getStateText(state) {var code = Number(state);if (code === 0) return '待签到';if (code === 1) return '使用中';if (code === 2) return '未签到';if (code === 3) return '暂离';if (code === 4) return '暂离超时';if (code === 5) return '已取消';if (code === -1) return '已完成';return '已预约';}, getSeatLabel: function getSeatLabel(item) {var area = [item.areaName, item.subName].filter(Boolean).join('');var pos = item.row && item.column ? "".concat(item.row, "\u6392").concat(item.column, "\u5217") : '';return "".concat(area, " ").concat(pos);}, getDate: function getDate(timestamp) {if (!timestamp) return '';var ms = this.toMillis(timestamp);if (!ms) return '';var d = new Date(ms);var y = d.getFullYear();var m = (d.getMonth() + 1).toString().padStart(2, '0');var day = d.getDate().toString().padStart(2, '0');return "".concat(y, "-").concat(m, "-").concat(day);}, getTimeRange: function getTimeRange(start, end) {var _this = this;
+      if (!start || !end) return '';
+      var fmt = function fmt(t) {
+        var ms = _this.toMillis(t);
+        if (!ms) return '--:--';
+        var d = new Date(ms);
+        var h = d.getHours().toString().padStart(2, '0');
+        var m = d.getMinutes().toString().padStart(2, '0');
+        return "".concat(h, ":").concat(m);
+      };
+      return "".concat(fmt(start), " - ").concat(fmt(end));
+    },
+    canCancel: function canCancel(item) {
+      if (Number(item.state) !== 0) return false;
+      var startTime = this.toMillis(item.startTime);
+      if (!startTime) return false;
+      var now = Date.now();
+      var twoHoursMillis = 2 * 60 * 60 * 1000;
+      if (startTime <= now) return false;
+      return startTime - now >= twoHoursMillis;
+    },
+    getCancelTip: function getCancelTip(item) {
+      var startTime = this.toMillis(item.startTime);
+      if (!startTime) return '时间信息异常，无法取消';
+      var now = Date.now();
+      if (startTime <= now) return '预约已开始，无法取消';
+      return '距离开始不足2小时，无法取消';
+    },
+    handleCancel: function handleCancel(item) {var _this2 = this;
+      if (!this.canCancel(item)) {
+        uni.showToast({ title: this.getCancelTip(item), icon: 'none' });
+        return;
+      }
+
+      var userInfo = null;
+      try {
+        userInfo = uni.getStorageSync('userInfo');
+      } catch (e) {
+        userInfo = null;
+      }
+      if (!userInfo || !userInfo.uid) {
+        uni.showToast({ title: '请先登录', icon: 'none' });
+        return;
+      }
+
+      uni.showModal({
+        title: '确认取消',
+        content: '确认取消该预约吗？',
+        success: function success(modalRes) {
+          if (!modalRes.confirm) return;
+
+          uni.showLoading({ title: '处理中...', mask: true });
+          (0, _request.post)('/user/cancelReservation', {
+            uid: userInfo.uid,
+            rid: item.rid }).
+
+          then(function (res) {
+            uni.hideLoading();
+            if (res && Number(res.code) === 200) {
+              uni.showToast({ title: '取消成功', icon: 'success' });
+              _this2.fetchReservations();
+            } else {
+              uni.showToast({ title: res && (res.msg || res.message) || '取消失败', icon: 'none' });
+            }
+          }).
+          catch(function () {
+            uni.hideLoading();
+            uni.showToast({ title: '取消失败，请重试', icon: 'none' });
+          });
+        } });
+
+    },
+    fetchReservations: function fetchReservations() {var _this3 = this;
+      var userInfo = null;
+      try {
+        userInfo = uni.getStorageSync('userInfo');
+      } catch (e) {
         userInfo = null;
       }
       if (!userInfo || !userInfo.uid) {
@@ -233,13 +347,17 @@ var _default = { data: function data() {return { rows: [] };}, methods: { getSea
       }
       (0, _request.post)('/user/getReservationByUid', { uid: userInfo.uid }).
       then(function (res) {
+        if (!res || Number(res.code) !== 200) {
+          throw new Error(res && (res.msg || res.message) || '获取预约记录失败');
+        }
         var list = res.rows || [];
         // 按开始时间倒序
-        list.sort(function (a, b) {return (b.startTime || 0) - (a.startTime || 0);});
-        _this.rows = list;
+        list.sort(function (a, b) {return _this3.toMillis(b.startTime) - _this3.toMillis(a.startTime);});
+        _this3.rows = list;
       }).
-      catch(function () {
-        _this.rows = [];
+      catch(function (error) {
+        uni.showToast({ title: error.message || '获取预约记录失败', icon: 'none' });
+        _this3.rows = [];
       });
     } },
 

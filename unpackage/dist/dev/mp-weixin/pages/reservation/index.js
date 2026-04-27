@@ -437,14 +437,6 @@ var Area = function Area() {__webpack_require__.e(/*! require.ensure | component
 
         return;
       }
-      var now = new Date();
-      if (now.getHours() >= 22) {
-        uni.showToast({
-          title: '22点之后无法预约',
-          icon: 'none' });
-
-        return;
-      }
       if (this.selectedStartTime === this.selectedEndTime) {
         uni.showToast({
           title: '请选择有效的时间段',

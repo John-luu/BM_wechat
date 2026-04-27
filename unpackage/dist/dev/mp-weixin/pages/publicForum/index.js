@@ -198,7 +198,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 var _request = __webpack_require__(/*! @/utils/request */ 21); //
 //
 //
@@ -266,8 +265,8 @@ var _request = __webpack_require__(/*! @/utils/request */ 21); //
 //
 //
 //
-//
-var _default = { data: function data() {return { titleStr: '', contentStr: '' };}, computed: { canPublish: function canPublish() {return this.titleStr.trim().length > 0 && this.contentStr.trim().length > 0;} }, methods: { getUserInfo: function getUserInfo() {try {var userInfo = uni.getStorageSync('userInfo');return userInfo || { uid: '' };} catch (e) {return { uid: '' };}}, handleSubmit: function handleSubmit() {if (!this.canPublish) {uni.showToast({ title: '请填写标题和内容', icon: 'none', duration: 2000 });return;}uni.showLoading({ title: '发布中...', mask: true });var userInfo = this.getUserInfo();if (!userInfo || !userInfo.uid) {uni.hideLoading();uni.showToast({ title: '请先登录', icon: 'none' });return;}(0, _request.post)('/forum/insertArticle', { uid: userInfo.uid, title: this.titleStr.trim(), content: this.contentStr.trim() }).then(function () {uni.hideLoading();uni.showToast({ title: '发布成功', icon: 'success', duration: 1500 });setTimeout(function () {uni.switchTab({ url: '/pages/forum/index' });}, 1500);}).catch(function (error) {console.error('发布失败:', error);uni.hideLoading();uni.showToast({ title: '发布失败，请重试', icon: 'error', duration: 2000 });
+var _default = { data: function data() {return { titleStr: '', contentStr: '' };}, computed: { canPublish: function canPublish() {return this.titleStr.trim().length > 0 && this.contentStr.trim().length > 0;} }, methods: { getUserInfo: function getUserInfo() {try {var userInfo = uni.getStorageSync('userInfo');return userInfo || { uid: '' };} catch (e) {return { uid: '' };}}, handleSubmit: function handleSubmit() {if (!this.canPublish) {uni.showToast({ title: '请填写标题和内容', icon: 'none', duration: 2000 });return;}uni.showLoading({ title: '发布中...', mask: true });var userInfo = this.getUserInfo();if (!userInfo || !userInfo.uid) {uni.hideLoading();uni.showToast({ title: '请先登录', icon: 'none' });return;}(0, _request.post)('/forum/insertArticle', { uid: userInfo.uid, title: this.titleStr.trim(), content: this.contentStr.trim() }).then(function () {uni.hideLoading();uni.showToast({ title: '发布成功', icon: 'success', duration: 1500 });setTimeout(function () {uni.switchTab({ url: '/pages/forum/index' });}, 1500);}).catch(function (error) {console.error('发布失败:', error);uni.hideLoading();uni.showToast({ title: '发布失败，请重试', icon: 'error',
+          duration: 2000 });
 
       });
     } },

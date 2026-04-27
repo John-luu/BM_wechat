@@ -137,4 +137,34 @@
   font-size: 24rpx;
   color: #2d3748;
 }
+.row-action.data-v-948d4dd2 {
+  margin-top: 14rpx;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: end;
+  -webkit-justify-content: flex-end;
+          justify-content: flex-end;
+}
+.cancel-btn.data-v-948d4dd2 {
+  min-width: 140rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  font-size: 22rpx;
+  border-radius: 26rpx;
+  color: #fff;
+  background: -webkit-linear-gradient(315deg, #e53e3e 0%, #f56565 100%);
+  background: linear-gradient(135deg, #e53e3e 0%, #f56565 100%);
+}
+.cancel-btn.disabled.data-v-948d4dd2 {
+  background: #cbd5e0;
+  color: #fff;
+}
+.cancel-tip.data-v-948d4dd2 {
+  margin-top: 8rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #e53e3e;
+}
 

@@ -143,7 +143,11 @@ var _request = __webpack_require__(/*! @/utils/request */ 21);function ownKeys(o
       }
       (0, _request.post)('/user/getScoreLogs', { uid: user.uid }).
       then(function (res) {
-        _this.rows = (res.rows || []).map(function (item) {return _objectSpread({}, item);});
+        if (!res || Number(res.code) !== 200) {
+          throw new Error(res && (res.msg || res.message) || '获取记录失败');
+        }
+        var payload = res.data || res;
+        _this.rows = (payload && payload.rows || []).map(function (item) {return _objectSpread({}, item);});
       }).
       catch(function () {
         _this.rows = [];

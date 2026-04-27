@@ -28,26 +28,15 @@
   min-height: 100vh;
   position: relative;
   padding-bottom: 100rpx;
+  background-image: -webkit-linear-gradient(top, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62)), url(/static/hs-campus.jpg);
+  background-image: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62)), url(/static/hs-campus.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 .page-content.data-v-2240f792 {
   position: relative;
   z-index: 2;
-}
-.page-bg.data-v-2240f792 {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-.page-bg-mask.data-v-2240f792 {
-  position: fixed;
-  inset: 0;
-  background: -webkit-linear-gradient(top, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62));
-  background: linear-gradient(180deg, rgba(242, 247, 255, 0.54), rgba(233, 243, 255, 0.62));
-  z-index: 1;
-  pointer-events: none;
 }
 .custom-navbar.data-v-2240f792 {
   height: 88rpx;

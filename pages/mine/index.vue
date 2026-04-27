@@ -122,6 +122,19 @@ export default {
     }
   },
   methods: {
+		toMillis(value) {
+			if (!value) return 0
+			if (typeof value === 'number') return value
+			if (value instanceof Date) return value.getTime()
+			const raw = String(value).trim()
+			if (!raw) return 0
+			if (/^\d+$/.test(raw)) return Number(raw)
+			const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T')
+			const t = new Date(normalized).getTime()
+			if (!Number.isNaN(t)) return t
+			const fallback = new Date(raw.replace(/-/g, '/')).getTime()
+			return Number.isNaN(fallback) ? 0 : fallback
+		},
     getUser() {
       try {
         const userInfo = uni.getStorageSync('userInfo')
@@ -132,7 +145,9 @@ export default {
     },
     getTime(timestamp) {
       if (!timestamp) return ''
-      const date = new Date(timestamp)
+			const ms = this.toMillis(timestamp)
+			if (!ms) return ''
+			const date = new Date(ms)
       const hours = date.getHours().toString().padStart(2, '0')
       const minutes = date.getMinutes() === 0 ? '00' : '30'
       return `${hours}:${minutes}`
@@ -158,12 +173,16 @@ export default {
       if (!this.user || !this.user.uid) return
       post('/user/getReservationByUid', { uid: this.user.uid })
         .then((res) => {
+					if (!res || Number(res.code) !== 200) {
+						throw new Error((res && (res.msg || res.message)) || '获取预约记录失败')
+					}
           const list = res.rows || []
           // 按开始时间倒序，最新的排前面
-          list.sort((a, b) => (b.startTime || 0) - (a.startTime || 0))
+					list.sort((a, b) => this.toMillis(b.startTime) - this.toMillis(a.startTime))
           this.rows = list
         })
-        .catch(() => {
+				.catch((error) => {
+					console.error('获取预约记录失败:', error)
           this.rows = []
         })
     },
